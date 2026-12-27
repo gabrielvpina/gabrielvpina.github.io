@@ -1,0 +1,81 @@
+---
+title: Best pratices for analysing microbiomes
+description: ""
+
+image: "../thumbs/2026-12-25.jpeg"
+categories: [Metagenomics, Bioinformatics, Review]
+
+date: 2026-12-25
+date-format: "long"
+
+author: 
+  - name: Gabriel Pina
+    degrees: 
+      - MSc
+    id: gr
+    orcid: 0009-0005-2294-2845
+    email: gvpina.rodrigues@gmail.com
+    affiliation: 
+      - name: Universidade Estadual de Santa Cruz
+        city: Ilhéus
+        state: Bahia
+        url: www.uesc.br
+
+
+lightbox: true
+toc: true
+---
+
+# what the paper talk about
+
+This paper talks about the conceptualization, design and analysis of microbiome studies — independly of sample nature or objective of the sutdy. It's a well structured review from 2018, so it's a little outdated in some statistical and bioinfomatical approaches.
+
+Regarding the design part, it talks in a very didatic way, how to elaborate and what factors are the most important in a microbiome experimental design. Introduces two important key concepts: **metadata** and **confounding factors**. It explains how important is to classify all available metadata (that actually could correlate with the scientific question and has some biological congruence). In this context, the avoidance of acquiring confouding data in the metadata is fundamental — which could no isolate very well the variables and screw up with the future statistical part. 
+
+This is a little bit vague here and it is in the paper too, but I completely understand this kind of general assumption. Due the broader usage of this material in many biological subjects, any specification of experimental design could lead to a false or erroneous affirmation. I think if we want to bring some reality to this kind of claims, some examples come to my mind:
+
+- Metadata with poor biological value: itens like light exposure or sound exposure in rats for studies of an unralated topic (a disease or condition that is not konwn to be affected by these factors). Unless if the study has these specific objectives (evaluate  exposures), it would be an unnecessary information for future analysis;
+
+- Wether or climate: same principle, an enviroment/abiotic factor that aren't in the scope of the study;
+
+- Subtle differences within the samples: individuals in different life stages or ages, unknown diseases or conditions, or even differences in diet. This kind of difference in the samples will be incremental with the already genetic divergences — and will culminate in a unknown factor for the results and absolutly crash the statistics.
+
+In the experimental design studies the paper also points out the longitudinal experiments, shortly. It says about the importance of the collecting time points for samples and how to look for instabilities in the data, how they can tell for a disiease of condition.
+
+# notes from methodology
+
+## animal models
+
+In a few points, I like the example of behavior in rats. Microbiome studies in communities must look to the **cropophagic** activity in cages. That kind of activity may induce a fecal homogenous microbiome. This could be extend to any animal models in cages/lab.
+
+## marker gene analysis
+
+The paper talk about the design and analysis of this approach. I personally never worked with this kind of data (to do in the future), but it actually open my view to this kind of methodology. In my opinion, this is the methodology that is more dependent of a well documented metadata, because the information itself it's has not much nuance. So the more metadata and information about samples condition, better will be the final statistics to correlate with the results. It's a very straightfoward approach.
+
+The analysis protocol of the paper talks about OTUs (Operational Taxonomic Units) and how they can be classificated, clustered and identified. It's a little abstract in this part of the paper (again, but I understand). They introduce the **OTU picking** concept, that is a cluster method to merge sequences that are above some threshold. 
+
+To perform some analysis they cite some software like Deblur; DADA2; RDP Classifier; QIIME and Mothur. Classification works with sequence similarity (at SNP levels sometimes or features [sub-OTUs]), machine learning or phylogenetic trees.
+
+## metagenomics and metatranscritomics
+
+I don't want to extend this part anymore. The paper has a lot of tools citations, but atp I don't know if they are being used current (the paper has almost 10 years!). The main topic is that you can deal with NGS samples in 2 ways:
+
+- The read-based path: were all your processing will be handling fastq files to access every read in the samples. This could be performed with Kraken, MEGAN or HUMAnN. Read-based approachs are best for proportionality in samples but lack specificty in taxonomic accessment;
+
+- Assemble-dependent methods: which assembly all reads into contigs and perform all analysis based on that result, like binning or genome reconstruction. This is good for specificity (depends on sample and subject) but can cost computation power (the read-based too).
+
+# higher-level analysis
+
+To process the resulting data of a microbiome analysis, tha paper cites some metrics like alpha and beta diversity. Basically explains the nature of the data — a matrix of quantities (for read abundance or normalization) or quality (presence/ausence matrix) — where each column represents a sample and each row a feature (OTU).
+
+Some statitics are mentioned, the main ones are UniFrac and PERMANOVA to evaluate beta diversity results. Other possibility is to evaluate Differencial Gene Expression via packages like DESeq2.
+
+# conclusion
+
+Look, these concepts are a good start to approach this kind of data in a general manner, but it lacks specificity for some areas. But I completely understand. It was a good article to review this topic, I want more material that talks about metagenomic data and I need to create a routine/repo to get some train data to deal with this various kind of data, a hands on tutorial. 
+
+# link to the paper
+
+<https://doi.org/10.1038/s41579-018-0029-9>
+
+

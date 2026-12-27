@@ -39,7 +39,35 @@
     "href": "projects/index.html",
     "title": "/projects",
     "section": "",
-    "text": "Ciência Nordeste\n\n\n\nPython\n\nCloud\n\nData Science\n\n\n\nCriação de rede interligada de ciência no Nordeste.\n\n\n\nNov 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPoemas Soltos\n\n\n\nPoesia\n\nLiteratura\n\n\n\nAlguns escritos perdidos por aí.\n\n\n\nOct 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nViralQuest Pipeline Refactor\n\n\n\nPython\n\nBioinformatics\n\nGitHub\n\n\n\nThe refactor of a bioinformatics pipeline to viral discovery and analysis.\n\n\n\nJun 9, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Readings\n\n\n\nPapers\n\nBooks\n\nAnything\n\n\n\nVault with some of my readings.\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCiência Nordeste\n\n\n\nPython\n\nCloud\n\nData Science\n\n\n\nCriação de rede interligada de ciência no Nordeste.\n\n\n\nNov 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPoemas Soltos\n\n\n\nPoesia\n\nLiteratura\n\n\n\nAlguns escritos perdidos por aí.\n\n\n\nOct 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nViralQuest Pipeline Refactor\n\n\n\nPython\n\nBioinformatics\n\nGitHub\n\n\n\nThe refactor of a bioinformatics pipeline to viral discovery and analysis.\n\n\n\nJun 9, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/reading/files/2026-12-25.html",
+    "href": "projects/reading/files/2026-12-25.html",
+    "title": "Best pratices for analysing microbiomes",
+    "section": "",
+    "text": "This paper talks about the conceptualization, design and analysis of microbiome studies — independly of sample nature or objective of the sutdy. It’s a well structured review from 2018, so it’s a little outdated in some statistical and bioinfomatical approaches.\nRegarding the design part, it talks in a very didatic way, how to elaborate and what factors are the most important in a microbiome experimental design. Introduces two important key concepts: metadata and confounding factors. It explains how important is to classify all available metadata (that actually could correlate with the scientific question and has some biological congruence). In this context, the avoidance of acquiring confouding data in the metadata is fundamental — which could no isolate very well the variables and screw up with the future statistical part.\nThis is a little bit vague here and it is in the paper too, but I completely understand this kind of general assumption. Due the broader usage of this material in many biological subjects, any specification of experimental design could lead to a false or erroneous affirmation. I think if we want to bring some reality to this kind of claims, some examples come to my mind:\n\nMetadata with poor biological value: itens like light exposure or sound exposure in rats for studies of an unralated topic (a disease or condition that is not konwn to be affected by these factors). Unless if the study has these specific objectives (evaluate exposures), it would be an unnecessary information for future analysis;\nWether or climate: same principle, an enviroment/abiotic factor that aren’t in the scope of the study;\nSubtle differences within the samples: individuals in different life stages or ages, unknown diseases or conditions, or even differences in diet. This kind of difference in the samples will be incremental with the already genetic divergences — and will culminate in a unknown factor for the results and absolutly crash the statistics.\n\nIn the experimental design studies the paper also points out the longitudinal experiments, shortly. It says about the importance of the collecting time points for samples and how to look for instabilities in the data, how they can tell for a disiease of condition."
+  },
+  {
+    "objectID": "projects/reading/files/2026-12-25.html#animal-models",
+    "href": "projects/reading/files/2026-12-25.html#animal-models",
+    "title": "Best pratices for analysing microbiomes",
+    "section": "animal models",
+    "text": "animal models\nIn a few points, I like the example of behavior in rats. Microbiome studies in communities must look to the cropophagic activity in cages. That kind of activity may induce a fecal homogenous microbiome. This could be extend to any animal models in cages/lab."
+  },
+  {
+    "objectID": "projects/reading/files/2026-12-25.html#marker-gene-analysis",
+    "href": "projects/reading/files/2026-12-25.html#marker-gene-analysis",
+    "title": "Best pratices for analysing microbiomes",
+    "section": "marker gene analysis",
+    "text": "marker gene analysis\nThe paper talk about the design and analysis of this approach. I personally never worked with this kind of data (to do in the future), but it actually open my view to this kind of methodology. In my opinion, this is the methodology that is more dependent of a well documented metadata, because the information itself it’s has not much nuance. So the more metadata and information about samples condition, better will be the final statistics to correlate with the results. It’s a very straightfoward approach.\nThe analysis protocol of the paper talks about OTUs (Operational Taxonomic Units) and how they can be classificated, clustered and identified. It’s a little abstract in this part of the paper (again, but I understand). They introduce the OTU picking concept, that is a cluster method to merge sequences that are above some threshold.\nTo perform some analysis they cite some software like Deblur; DADA2; RDP Classifier; QIIME and Mothur. Classification works with sequence similarity (at SNP levels sometimes or features [sub-OTUs]), machine learning or phylogenetic trees."
+  },
+  {
+    "objectID": "projects/reading/files/2026-12-25.html#metagenomics-and-metatranscritomics",
+    "href": "projects/reading/files/2026-12-25.html#metagenomics-and-metatranscritomics",
+    "title": "Best pratices for analysing microbiomes",
+    "section": "metagenomics and metatranscritomics",
+    "text": "metagenomics and metatranscritomics\nI don’t want to extend this part anymore. The paper has a lot of tools citations, but atp I don’t know if they are being used current (the paper has almost 10 years!). The main topic is that you can deal with NGS samples in 2 ways:\n\nThe read-based path: were all your processing will be handling fastq files to access every read in the samples. This could be performed with Kraken, MEGAN or HUMAnN. Read-based approachs are best for proportionality in samples but lack specificty in taxonomic accessment;\nAssemble-dependent methods: which assembly all reads into contigs and perform all analysis based on that result, like binning or genome reconstruction. This is good for specificity (depends on sample and subject) but can cost computation power (the read-based too)."
   },
   {
     "objectID": "publications/index.html",
@@ -425,6 +453,13 @@
     "title": "Ploglamando em L - Boas pláticas",
     "section": "6.3 Quando vale a pena usar Docker",
     "text": "6.3 Quando vale a pena usar Docker\n\nDeploy em produção — rodar uma API ou um relatório automatizado em servidor, com garantia de que o ambiente é idêntico ao de desenvolvimento.\nColaboração entre sistemas operacionais diferentes — evita o clássico “funciona na minha máquina”, já que todos rodam o mesmo container, independente de usarem Windows, macOS ou Linux.\nCI/CD — pipelines de teste automatizado (GitHub Actions, GitLab CI) rodando sempre no mesmo ambiente controlado.\n\nPara uso local e individual, apenas o renv costuma ser suficiente. O Docker se torna mais valioso quando entram em jogo múltiplas máquinas, dependências de sistema, ou necessidade de deploy — situações em que isolar só os pacotes R não é o bastante."
+  },
+  {
+    "objectID": "projects/reading/index.html",
+    "href": "projects/reading/index.html",
+    "title": "Readings",
+    "section": "",
+    "text": "Best pratices for analysing microbiomes\n\n\n\n\n\n\nGabriel Pina\n\n\n2026-12-25\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "projects/viralquest/index.html",

@@ -8,6 +8,7 @@
       "/posts/decision_tree_basic/dec_tree.html",
       "/posts/seq_sanger/seq_sanger.html",
       "/posts/data_report/data_report.html",
+      "/projects/reading/index.html",
       "/projects/ciencia-nordeste/index.html",
       "/projects/poemas-soltos/index.html",
       "/projects/viralquest/index.html"
@@ -16,6 +17,7 @@
   {
     "listing": "/projects/index.html",
     "items": [
+      "/projects/reading/index.html",
       "/projects/ciencia-nordeste/index.html",
       "/projects/poemas-soltos/index.html",
       "/projects/viralquest/index.html"
@@ -34,6 +36,12 @@
       "/posts/decision_tree_basic/dec_tree.html",
       "/posts/seq_sanger/seq_sanger.html",
       "/posts/data_report/data_report.html"
+    ]
+  },
+  {
+    "listing": "/projects/reading/index.html",
+    "items": [
+      "/projects/reading/files/2026-12-25.html"
     ]
   },
   {

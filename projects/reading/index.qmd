@@ -1,0 +1,14 @@
+---
+title: "Readings"
+description: "Vault with some of my readings."
+categories: [Papers, Books, Anything]
+image: "thumb.jpg"
+date: "2026-12-01"
+toc: false
+listing:
+  contents: "files/*.qmd"
+  type: grid
+  sort: "date desc"
+  date-format: "YYYY-MM-DD"
+  page-size: 10
+---
