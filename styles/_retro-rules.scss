@@ -41,6 +41,7 @@
 
   --fonte-titulo:  #{$fonte-titulo};
   --fonte-texto:   #{$fonte-texto};
+  --fonte-prosa:   #{$fonte-prosa};
   --fonte-pixel:   #{$fonte-pixel};
 }
 
@@ -248,7 +249,8 @@ table td {
 
 /* ── Páginas internas (tudo menos a landing) ────────────────── */
 /* :not(.retro-desktop-body) seleciona todas as páginas exceto a home */
-body:not(.retro-desktop-body) #quarto-content main {
+body:not(.retro-desktop-body):not(.poemas-crt) #quarto-content main {
+  position: relative;
   background: $papel;
   border: $borda-w solid $traco;
   border-radius: $raio;
@@ -256,20 +258,74 @@ body:not(.retro-desktop-body) #quarto-content main {
   margin: 32px auto;
   /* !important necessário: o Quarto define o padding de main na
      folha do próprio layout, com a mesma especificidade           */
-  padding: 32px 36px !important;
-  /* main é um ITEM do CSS grid .page-columns do Quarto, num track de
-     largura fixa (~806px). Descendentes rígidos (tabelas largas,
-     imagens, URLs longas em código) dariam a main um max-content
-     enorme e o item estouraria o track, arrastando a página inteira
-     para o scroll horizontal.
-     - max-width: 100% resolve contra o grid area, prendendo main ao
-       track. ESTA é a correção decisiva: min-width:0 e overflow
-       sozinhos NÃO seguram o item de grid.
-     - overflow-x: auto é a rede de segurança para filhos que ainda
-       assim não caibam.                                           */
+  padding: 58px 36px 36px !important;
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
+}
+
+/* Barra superior retrô conectando páginas internas ao desktop */
+body:not(.retro-desktop-body):not(.poemas-crt) #quarto-content main::before {
+  content: "me.log :: viewer";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 8px,
+      $areia-escura 8px 10px,
+      transparent 10px 12px,
+      $areia-escura 12px 14px,
+      transparent 14px 16px,
+      $areia-escura 16px 18px,
+      transparent 18px 30px
+    ) 155px 0 / calc(100% - 170px) 100% no-repeat,
+    $areia;
+  border-bottom: $borda-fina solid $traco;
+  font-family: $fonte-pixel;
+  font-size: 18px;
+  line-height: 1;
+  color: $tinta;
+  pointer-events: none;
+}
+
+/* Prosa longa em artigos e projetos: IBM Plex Sans para conforto
+   sem alterar UI, metadados, terminal, código ou cards de listagem */
+body:not(.retro-desktop-body):not(.poemas-crt):not(.posts-jornal):not(.pub-pasta) main.content > p,
+body:not(.retro-desktop-body):not(.poemas-crt):not(.posts-jornal):not(.pub-pasta) main.content section > p,
+body:not(.retro-desktop-body):not(.poemas-crt):not(.posts-jornal):not(.pub-pasta) main.content section > ul li,
+body:not(.retro-desktop-body):not(.poemas-crt):not(.posts-jornal):not(.pub-pasta) main.content section > ol li,
+body:not(.retro-desktop-body):not(.poemas-crt) main.content blockquote p,
+body:not(.retro-desktop-body):not(.poemas-crt) main.content .abstract p {
+  font-family: $fonte-prosa;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+body:not(.retro-desktop-body):not(.poemas-crt) main.content .quarto-title-block .description p {
+  font-family: $fonte-prosa;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: $tinta-suave;
+  max-width: 66ch;
+}
+
+body:not(.retro-desktop-body):not(.poemas-crt) main.content section h2 {
+  margin-top: 2.1em;
+  margin-bottom: .6em;
+}
+
+body:not(.retro-desktop-body):not(.poemas-crt) main.content section h3 {
+  margin-top: 1.6em;
+  margin-bottom: .45em;
 }
 
 /* Tabelas largas: scroll horizontal próprio em vez de transbordar.
@@ -368,15 +424,17 @@ code:not(.sourceCode) {
   font-size: .88em;
 }
 
-/* Bloco de ENTRADA (código do chunk). Faixa roxa à esquerda. */
+/* Bloco de ENTRADA (código do chunk). Faixa roxa à esquerda + topo retrô. */
 div.sourceCode {
+  position: relative;
   background: $papel;
   border: $borda-fina solid $traco;
   border-left: 6px solid $roxo;
   border-radius: $raio;
   box-shadow: $sombra-p;
   max-width: 100%;
-  margin: 1.2rem 0;
+  margin: 1.35rem 0;
+  overflow: hidden;
 }
 
 div.sourceCode pre {
@@ -384,7 +442,93 @@ div.sourceCode pre {
   border: none;
   border-radius: 0;
   margin: 0;
-  padding: 14px 16px;
+  padding: 16px 46px 16px 16px;
+}
+
+.code-copy-button {
+  top: 8px !important;
+  right: 8px !important;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $papel !important;
+  color: $tinta !important;
+  border: 1.5px solid $traco !important;
+  border-radius: $raio;
+  box-shadow: $sombra-mini;
+  transition: background .12s cubic-bezier(.22, 1, .36, 1), transform .12s cubic-bezier(.22, 1, .36, 1);
+}
+
+.code-copy-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ── Modal de busca (#quarto-search / Autocomplete) em estilo retrô ── */
+.aa-DetachedOverlay {
+  background: rgba(16, 14, 23, .62) !important;
+  backdrop-filter: blur(2px);
+}
+
+.aa-DetachedContainer--modal .aa-DetachedFormContainer,
+.aa-DetachedContainer--modal .aa-Panel {
+  background: $papel !important;
+  color: $tinta !important;
+  border: $borda-w solid $traco !important;
+  box-shadow: $sombra !important;
+}
+
+.aa-DetachedContainer--modal .aa-DetachedFormContainer {
+  background: $areia !important;
+  border-radius: $raio $raio 0 0 !important;
+  border-bottom: $borda-fina solid $traco !important;
+  padding: 10px 12px !important;
+}
+
+.aa-DetachedContainer--modal .aa-Form {
+  background: $papel !important;
+  border: 2px solid $traco !important;
+  border-radius: $raio !important;
+  box-shadow: none !important;
+}
+
+.aa-DetachedContainer--modal .aa-Input {
+  color: $tinta !important;
+  font-family: $fonte-texto !important;
+  font-size: .9rem !important;
+}
+
+.aa-DetachedContainer--modal .aa-Input::placeholder {
+  color: $tinta-suave !important;
+}
+
+.aa-DetachedContainer--modal .aa-DetachedCancelButton {
+  background: $papel !important;
+  color: $tinta !important;
+  border: 2px solid $traco !important;
+  border-radius: $raio !important;
+  box-shadow: $sombra-mini !important;
+  font-family: $fonte-texto !important;
+  font-size: .78rem !important;
+  padding: 4px 10px !important;
+}
+
+.aa-DetachedContainer--modal .aa-Panel {
+  border-top: 0 !important;
+  border-radius: 0 0 $raio $raio !important;
+}
+
+.aa-Item[aria-selected="true"] {
+  background: $roxo-claro !important;
+  color: $tinta !important;
+}
+
+.aa-Item mark {
+  background: $marca-bg !important;
+  color: $tinta !important;
+  padding: 0 2px;
 }
 
 /* Linhas longas se acomodam no bloco em vez de gerar scroll.
@@ -518,12 +662,38 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   flex-shrink: 0;
 }
 
-.window-controls span {
+.window-controls span,
+.window-controls .win-shade {
   width: 14px;
   height: 14px;
+  padding: 0;
   border: 2px solid $traco;
   border-radius: 50%;
   background: $papel;
+}
+
+.window-controls .win-shade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: $tinta;
+  font-size: 9px;
+  line-height: 1;
+  transition: background .12s cubic-bezier(.22, 1, .36, 1), transform .12s cubic-bezier(.22, 1, .36, 1);
+}
+
+.window-controls .win-shade[aria-pressed="true"] {
+  background: $mostarda;
+}
+
+.retro-window.is-shaded .window-titlebar {
+  border-bottom: 0;
+}
+
+.retro-window.is-shaded .window-body,
+.retro-window.is-shaded .window-footer {
+  display: none;
 }
 
 .window-body {
@@ -1064,14 +1234,32 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   border-top: 1.5px dashed $linha;
 }
 
+.taskbar-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .taskbar-tab {
-  padding: 5px 12px;
-  background: $roxo-claro;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  background: $fundo;
+  color: $tinta;
   border: 2px solid $traco;
   border-radius: $raio;
+  font-size: .76rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background .12s cubic-bezier(.22, 1, .36, 1), box-shadow .12s cubic-bezier(.22, 1, .36, 1);
+}
+
+.taskbar-tab.is-active {
+  background: $roxo-claro;
   /* Sombra interna = aba "afundada", ou seja, a janela ativa */
   box-shadow: inset 2px 2px 0 $afundado;
-  font-size: .8rem;
+  font-weight: 600;
 }
 
 .taskbar-spacer { flex: 1; }
@@ -1649,18 +1837,114 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
   font-weight: 600;
 }
 
-/* ── Página /about ──────────────────────────────────────────── */
+/* ── Página /about (desktop retrô com janelas organizadas) ──── */
 .about-window-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 12px;
 }
 
-/* O currículo é uma janela-terminal: o corpo não tem respiro próprio,
-   quem dá o padding é a tela escura lá dentro.                      */
+.about-window-grid > * { min-width: 0; }
+.about-span-full { grid-column: 1 / -1; }
+
 .curriculum-window { --cor: #{$verde}; }
 .curriculum-window .window-body { padding: 0; }
+.research-window   { --cor: #{$roxo}; }
+.education-window  { --cor: #{$mostarda}; }
+.skills-window     { --cor: #{$coral}; }
+.software-window   { --cor: #{$verde}; }
+
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-item {
+  padding: 14px 16px;
+  background: $fundo;
+  border: 2px solid $traco;
+  border-radius: $raio;
+  box-shadow: $sombra-mini;
+}
+
+.about-item h3 {
+  margin: 0 0 6px !important;
+  font-family: $fonte-titulo;
+  font-size: .98rem;
+  color: $tinta;
+}
+
+.about-item h3 a {
+  color: $roxo;
+  text-decoration: none;
+}
+
+.about-item p {
+  margin: 0 !important;
+  font-family: $fonte-prosa !important;
+  font-size: .92rem !important;
+  line-height: 1.58 !important;
+  color: $tinta-suave;
+}
+
+.about-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 3px dashed $traco;
+  padding-left: 18px;
+  margin: 4px 0;
+}
+
+.about-step {
+  position: relative;
+}
+
+.about-step::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  background: $roxo;
+  border: 2px solid $traco;
+}
+
+.about-step h3 {
+  margin: 0 0 3px !important;
+  font-size: .98rem;
+}
+
+.about-step-meta {
+  margin: 0 0 6px !important;
+  font-family: $fonte-texto !important;
+  font-size: .78rem !important;
+  color: $tinta-suave;
+}
+
+.about-step p:last-child {
+  margin: 0 !important;
+  font-family: $fonte-prosa !important;
+  font-size: .93rem !important;
+  line-height: 1.6 !important;
+}
+
+/* ── Página 404 retrô ───────────────────────────────────────── */
+.notfound-wrap {
+  max-width: 680px;
+  margin: 24px auto;
+}
+
+.notfound-code {
+  font-family: $fonte-pixel;
+  font-size: clamp(3.2rem, 8vw, 5rem);
+  line-height: 1;
+  color: $coral;
+  margin: 0 0 8px;
+}
 
 /* ── Currículo em forma de terminal ─────────────────────────── */
 /* Herda o fundo escuro, as scanlines e o prompt de .terminal; aqui
@@ -1779,6 +2063,8 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
 @media (max-width: 960px) {
   .desktop-grid { grid-template-columns: 1fr; }
   .profile-window { grid-column: 1; }
+  .about-window-grid { grid-template-columns: 1fr; }
+  .about-span-full { grid-column: 1; }
 }
 
 @media (max-width: 720px) {
@@ -1788,13 +2074,15 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .hero-photo { width: 150px; }
   .project-grid { grid-template-columns: 1fr; }
+  .about-cards-grid { grid-template-columns: 1fr; }
+  .taskbar-tabs { display: none; }
   .file-link { grid-template-columns: 1fr auto; padding: 14px 16px; }
   .file-date { grid-column: 1 / -1; }
   .file-tags { grid-column: 1 / -1; }
   .pub { grid-template-columns: 48px 1fr; padding: 14px 16px; }
   .terminal-prose { padding: 18px 16px 22px; font-size: .85rem; }
-  body:not(.retro-desktop-body) #quarto-content main {
-    padding: 20px 16px !important;
+  body:not(.retro-desktop-body):not(.poemas-crt) #quarto-content main {
+    padding: 50px 16px 22px !important;
   }
 }
 
@@ -1861,6 +2149,23 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
   }
 
   .taskbar-start:hover { background: $acento-hover; }
+
+  .taskbar-tab:hover {
+    background: $roxo-claro;
+    color: $tinta;
+  }
+
+  .window-controls .win-shade:hover {
+    background: $mostarda;
+  }
+
+  .code-copy-button:hover {
+    background: $roxo-claro !important;
+  }
+
+  .about-item h3 a:hover {
+    text-decoration: underline;
+  }
 
   .start-menu-item:hover {
     background: $roxo-claro;

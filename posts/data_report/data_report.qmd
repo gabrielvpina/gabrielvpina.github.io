@@ -3,7 +3,8 @@ title: Explorando Dados com R
 description: "Relatório de análise de dados em R: do processamento à validação de hipóteses com testes estatísticos e gráficos em ggplot2."
 
 image: "thumb.webp"
-categories: [Data-Science, Tutorial, R]
+image-alt: "Gráfico estatístico de violino e boxplot gerado em R"
+categories: [Data Science, Tutorial, R]
 
 date: 2025-10-30
 date-format: "long"
@@ -19,7 +20,7 @@ author:
       - name: Universidade Estadual de Santa Cruz
         city: Ilhéus
         state: Bahia
-        url: www.uesc.br
+        url: https://www.uesc.br
 
 abstract: > 
   Relatório formal de análise de dados da Disciplina "Ciência de Dados", ministrada pelo Professor Eric Roberto Guimarãers Rocha Aguiar e tendo como aluno de Estágio em Docência Gabriel Victor Pina Rodrigues. O presente relatório foi criado utilizando a plataforma Quarto® com linguagem R. Ele possui uma breve introdução dos dados juntamente com seu processamento e o delineamento de hipóteses. Testes estatísticos foram realizados para validar as hipóteses e o pacote ggplot2 foi utilizado para a construção de gráficos.

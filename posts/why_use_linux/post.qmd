@@ -3,6 +3,7 @@ title: Seja amigo de um pinguim
 description: "Um ensaio sobre jardins fechados, dependência de sistemas operacionais e por que vale a pena migrar para o Linux."
 
 image: "logo.webp"
+image-alt: "Pinguim Tux segurando um celular antigo, capa do ensaio sobre Linux"
 categories: [Opinion, Linux, Research]
 
 date: 2026-07-03
@@ -19,7 +20,7 @@ author:
       - name: Universidade Estadual de Santa Cruz
         city: Ilhéus
         state: Bahia
-        url: www.uesc.br
+        url: https://www.uesc.br
 
 bibliography: refs.bib
 csl: abnt.csl

@@ -3,7 +3,8 @@ title: Ploglamando em L - Boas pláticas
 description: "Dicas pessoais e boas práticas em R: instalação, ambiente de desenvolvimento e organização do fluxo de trabalho."
 
 image: "little-onion.webp"
-categories: [Data Science, R, Programing]
+image-alt: "Ilustração do Cebolinha, capa do post sobre boas práticas em R"
+categories: [Data Science, R, Programming]
 
 date: 2026-07-09
 date-format: "long"
@@ -19,7 +20,7 @@ author:
       - name: Universidade Estadual de Santa Cruz
         city: Ilhéus
         state: Bahia
-        url: www.uesc.br
+        url: https://www.uesc.br
 
 bibliography: refs.bib
 csl: abnt.csl

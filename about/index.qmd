@@ -1,90 +1,167 @@
 ---
 title: "/about"
 toc: false
+page-layout: full
 ---
 
 ```{=html}
 <div class="about-window-grid">
 
-  <div class="retro-window curriculum-window">
+  <!-- ── whoami.sh (terminal compacto) ──────────────────── -->
+  <section class="retro-window curriculum-window about-span-full" aria-label="Bio summary">
     <div class="window-titlebar">
-      <span class="window-title">curriculum.md</span>
-      <div class="window-controls"><span></span><span></span><span></span></div>
+      <span class="window-title">whoami.sh</span>
+      <div class="window-controls">
+        <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </div>
     </div>
     <div class="window-body">
       <div class="terminal terminal-prose">
-        <p class="terminal-prompt"><b>gabrielvpina@me.log</b>:~$ cat curriculum.md</p>
-```
-
-## Whoami
-
-Bioinformatician working where virology meets genomics. PhD student in Genetics and Molecular Biology at the **Universidade Estadual de Santa Cruz** (UESC), in Ilhéus, Bahia — the same program where I finished my master's.
-
-Most of my work comes down to one idea: the viruses are already in the data, and somebody has to go look. I build the tools that make that search routine.
-
-## Research
-
-**Viral discovery and surveillance from public data.** Mining RNA-Seq libraries deposited for entirely different purposes, and recovering the viral sequences hiding in them.
-
-**Metagenomics and metatranscriptomics.** Characterizing viral diversity across hosts — plants, arthropods and fermentation-associated microbial communities.
-
-**Endogenous viral elements and small RNAs.** Tracing ancient viral integrations in bee genomes, and the small RNA pathways that respond to infection.
-
-**Plant immunity.** Identification of resistance genes in *Theobroma cacao*, and the study of their expression under various conditions.
-
-## Education
-
-### PhD in Genetics and Molecular Biology
-
-Universidade Estadual de Santa Cruz · Ilhéus, BA · 2025 — present
-
-Building the next generation of *ViralQuest*, and extending viral discovery to new hosts and datasets.
-
-### MSc in Genetics and Molecular Biology
-
-Universidade Estadual de Santa Cruz · Ilhéus, BA · 2023 — 2025
-
-Emphasis on bioinformatics. Viral genomic surveillance of *Theobroma cacao* using public data, screening putative novel viral sequences across RNA-Seq libraries.
-
-### BSc in Interdisciplinary Sciences
-
-Universidade Federal do Sul da Bahia · Itabuna, BA · 2018 — 2022
-
-## Skills
-
-**Sequencing data** — NGS analysis; genome and transcriptome assembly and curation; differential expression; gene set enrichment (GSEA); small RNA analysis.
-
-**Engineering** — bioinformatics pipeline development; reproducible environments with Docker and pixi; data mining from public sequence repositories; Linux server administration for research.
-
-**Languages** — R, Python and Bash, with Git and GitHub for everything.
-
-## Software
-
-### [viralquest](https://github.com/gabrielvpina/viralquest)
-
-An interactive, accessible pipeline for viral sequence analysis and curation. Designed so that finding viruses in a contig set does not require being a bioinformatician first. *Published in BMC Bioinformatics.*
-
-### [viralfetch](https://github.com/gabrielvpina/viralfetch)
-
-Query and download viral taxonomy, metadata and sequences — the tedious part of every virome project, automated.
-
-### [slin](https://github.com/gabrielvpina/slin)
-
-A terminal interface for the SLURM workload manager, for people who live on a cluster.
-
-### [dataViz](https://github.com/gabrielvpina/dataViz)
-
-Figures and visualizations from published papers, kept in the open so the plots are reproducible.
-
-## Publications
-
-Work on cocoa viromes, bee endogenous viral elements, stingless bee miRNAs and the ViralQuest pipeline itself — the full list lives on the [publications page](../publications/).
-
-```{=html}
+        <p class="terminal-prompt"><b>gabrielvpina@me.log</b>:~$ cat bio.txt</p>
+        <p>Bioinformatician working where virology meets genomics. PhD student in Genetics and Molecular Biology at the <strong>Universidade Estadual de Santa Cruz</strong> (UESC), in Ilhéus, Bahia — the same program where I finished my master's.</p>
+        <p>Most of my work comes down to one idea: the viruses are already in the data, and somebody has to go look. I build the tools that make that search routine.</p>
         <p class="terminal-prompt cursor"><b>gabrielvpina@me.log</b>:~$ </p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ── research.log ───────────────────────────────────── -->
+  <section class="retro-window research-window about-span-full" aria-label="Research interests">
+    <div class="window-titlebar">
+      <span class="window-title">research.log</span>
+      <div class="window-controls">
+        <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="about-cards-grid">
+        <article class="about-item">
+          <h3>Viral discovery &amp; surveillance</h3>
+          <p>Mining RNA-Seq libraries deposited for entirely different purposes, and recovering the viral sequences hiding in them.</p>
+        </article>
+        <article class="about-item">
+          <h3>Metagenomics &amp; metatranscriptomics</h3>
+          <p>Characterizing viral diversity across hosts — plants, arthropods, and fermentation-associated microbial communities.</p>
+        </article>
+        <article class="about-item">
+          <h3>Endogenous viral elements &amp; small RNAs</h3>
+          <p>Tracing ancient viral integrations in bee genomes, and the small RNA pathways that respond to infection.</p>
+        </article>
+        <article class="about-item">
+          <h3>Plant immunity</h3>
+          <p>Identification of resistance genes in <em>Theobroma cacao</em>, and the study of their expression under various conditions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── education.md ───────────────────────────────────── -->
+  <section class="retro-window education-window" aria-label="Education">
+    <div class="window-titlebar">
+      <span class="window-title">education.md</span>
+      <div class="window-controls">
+        <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="about-timeline">
+        <div class="about-step">
+          <h3>PhD in Genetics and Molecular Biology</h3>
+          <p class="about-step-meta">Universidade Estadual de Santa Cruz · Ilhéus, BA · 2025 — present</p>
+          <p>Building the next generation of <em>ViralQuest</em>, and extending viral discovery to new hosts and datasets.</p>
+        </div>
+        <div class="about-step">
+          <h3>MSc in Genetics and Molecular Biology</h3>
+          <p class="about-step-meta">Universidade Estadual de Santa Cruz · Ilhéus, BA · 2023 — 2025</p>
+          <p>Emphasis on bioinformatics. Viral genomic surveillance of <em>Theobroma cacao</em> using public data, screening putative novel viral sequences across RNA-Seq libraries.</p>
+        </div>
+        <div class="about-step">
+          <h3>BSc in Interdisciplinary Sciences</h3>
+          <p class="about-step-meta">Universidade Federal do Sul da Bahia · Itabuna, BA · 2018 — 2022</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── skills.conf ────────────────────────────────────── -->
+  <section class="retro-window skills-window" aria-label="Skills">
+    <div class="window-titlebar">
+      <span class="window-title">skills.conf</span>
+      <div class="window-controls">
+        <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="about-timeline">
+        <div class="about-step">
+          <h3>Sequencing data</h3>
+          <p>NGS analysis; genome and transcriptome assembly and curation; differential expression; gene set enrichment (GSEA); small RNA analysis.</p>
+        </div>
+        <div class="about-step">
+          <h3>Engineering</h3>
+          <p>Bioinformatics pipeline development; reproducible environments with Docker and pixi; data mining from public sequence repositories; Linux server administration for research.</p>
+        </div>
+        <div class="about-step">
+          <h3>Languages</h3>
+          <p>R, Python and Bash, with Git and GitHub for everything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── software.sh ────────────────────────────────────── -->
+  <section class="retro-window software-window about-span-full" aria-label="Software">
+    <div class="window-titlebar">
+      <span class="window-title">software.sh</span>
+      <div class="window-controls">
+        <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="about-cards-grid">
+        <article class="about-item">
+          <h3><a href="https://github.com/gabrielvpina/viralquest" target="_blank" rel="noopener">viralquest ↗</a></h3>
+          <p>An interactive, accessible pipeline for viral sequence analysis and curation. Designed so that finding viruses in a contig set does not require being a bioinformatician first. <em>Published in BMC Bioinformatics.</em></p>
+        </article>
+        <article class="about-item">
+          <h3><a href="https://github.com/gabrielvpina/viralfetch" target="_blank" rel="noopener">viralfetch ↗</a></h3>
+          <p>Query and download viral taxonomy, metadata and sequences — the tedious part of every virome project, automated.</p>
+        </article>
+        <article class="about-item">
+          <h3><a href="https://github.com/gabrielvpina/slin" target="_blank" rel="noopener">slin ↗</a></h3>
+          <p>A terminal interface for the SLURM workload manager, for people who live on a cluster.</p>
+        </article>
+        <article class="about-item">
+          <h3><a href="https://github.com/gabrielvpina/dataViz" target="_blank" rel="noopener">dataViz ↗</a></h3>
+          <p>Figures and visualizations from published papers, kept in the open so the plots are reproducible.</p>
+        </article>
+      </div>
+    </div>
+    <div class="window-footer">
+      <a class="retro-btn retro-btn-primary" href="../publications/">→ all publications</a>
+    </div>
+  </section>
 
 </div>
+
+<script>
+  document.querySelectorAll('.retro-window .win-shade').forEach((shadeBtn) => {
+    shadeBtn.addEventListener('click', () => {
+      const win = shadeBtn.closest('.retro-window');
+      if (!win) return;
+      const shaded = win.classList.toggle('is-shaded');
+      shadeBtn.setAttribute('aria-pressed', String(shaded));
+    });
+  });
+</script>
 ```

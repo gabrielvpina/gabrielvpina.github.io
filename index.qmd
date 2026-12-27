@@ -31,11 +31,13 @@ listing:
   <div class="desktop-grid">
 
     <!-- ── Hero (janela em destaque) ─────────────────────── -->
-    <div class="retro-window profile-window window-highlight">
+    <div class="retro-window profile-window window-highlight" id="win-profile">
       <div class="window-titlebar">
         <span class="window-title">gabriel_pina.exe</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -66,11 +68,13 @@ listing:
     </div>
 
     <!-- ── system.log (terminal) ─────────────────────────── -->
-    <div class="retro-window sysinfo-window">
+    <div class="retro-window sysinfo-window" id="win-system">
       <div class="window-titlebar">
         <span class="window-title">system.log</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -86,7 +90,7 @@ listing:
             <dt>affil</dt><dd>UESC — Brazil</dd>
             <dt>degree</dt><dd>MSc. Genetics &amp; Mol. Bio.</dd>
             <dt>boot</dt><dd>2026</dd>
-            <dt>kernel</dt><dd>me.log v2.0.0</dd>
+            <dt>kernel</dt><dd>me.log v2.1.0</dd>
           </dl>
           <div class="palette" aria-hidden="true">
             <span class="sw-1"></span><span class="sw-2"></span><span class="sw-3"></span><span class="sw-4"></span><span class="sw-5"></span><span class="sw-6"></span><span class="sw-7"></span><span class="sw-8"></span>
@@ -97,11 +101,13 @@ listing:
     </div>
 
     <!-- ── recent.log (posts) ────────────────────────────── -->
-    <div class="retro-window posts-window">
+    <div class="retro-window posts-window" id="win-posts">
       <div class="window-titlebar">
         <span class="window-title">recent.log</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -113,11 +119,13 @@ listing:
     </div>
 
     <!-- ── papers.bib (publicações) ──────────────────────── -->
-    <div class="retro-window pubs-window">
+    <div class="retro-window pubs-window" id="win-pubs">
       <div class="window-titlebar">
         <span class="window-title">papers.bib</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -129,11 +137,13 @@ listing:
     </div>
 
     <!-- ── ~/projects ────────────────────────────────────── -->
-    <div class="retro-window projects-window">
+    <div class="retro-window projects-window" id="win-projects">
       <div class="window-titlebar">
         <span class="window-title">~/projects</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -164,7 +174,12 @@ listing:
         </ul>
       </div>
     </div>
-    <div class="taskbar-tab">me.log</div>
+    <nav class="taskbar-tabs" aria-label="Atalhos das janelas">
+      <a class="taskbar-tab is-active" href="#win-profile">gabriel_pina.exe</a>
+      <a class="taskbar-tab" href="#win-posts">recent.log</a>
+      <a class="taskbar-tab" href="#win-pubs">papers.bib</a>
+      <a class="taskbar-tab" href="#win-projects">~/projects</a>
+    </nav>
     <div class="taskbar-spacer"></div>
     <div class="taskbar-clock" id="taskbar-clock">00:00</div>
   </div>
@@ -182,40 +197,66 @@ listing:
   updateClock();
   setInterval(updateClock, 30000);
 
-  // Menu START funcional
+  // Menu START funcional + Window Shade + Abas da taskbar
   (() => {
     const btn = document.getElementById('taskbar-start');
     const menu = document.getElementById('start-menu');
     const themeBtn = document.getElementById('start-theme-toggle');
-    if (!btn || !menu) return;
 
     function setOpen(open) {
+      if (!btn || !menu) return;
       menu.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
     }
 
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setOpen(menu.hidden);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) setOpen(false);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.hidden) {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        if (window.quartoToggleColorScheme) window.quartoToggleColorScheme();
-        setOpen(false);
+    if (btn && menu) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(menu.hidden);
       });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          if (window.quartoToggleColorScheme) window.quartoToggleColorScheme();
+          setOpen(false);
+        });
+      }
     }
+
+    // Window Shade (recolhe/expande janelas retrô)
+    document.querySelectorAll('.retro-window .win-shade').forEach((shadeBtn) => {
+      shadeBtn.addEventListener('click', () => {
+        const win = shadeBtn.closest('.retro-window');
+        if (!win) return;
+        const shaded = win.classList.toggle('is-shaded');
+        shadeBtn.setAttribute('aria-pressed', String(shaded));
+      });
+    });
+
+    // Abas clicáveis da taskbar (reabre se recolhida e marca como ativa)
+    const tabs = [...document.querySelectorAll('.taskbar-tab')];
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const target = document.querySelector(tab.getAttribute('href'));
+        if (target && target.classList.contains('is-shaded')) {
+          target.classList.remove('is-shaded');
+          target.querySelector('.win-shade')?.setAttribute('aria-pressed', 'false');
+        }
+      });
+    });
   })();
 </script>
 ```

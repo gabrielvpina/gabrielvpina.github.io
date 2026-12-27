@@ -4,6 +4,7 @@ date: "2026-06-09"
 description: "The refactor of a bioinformatics pipeline to viral discovery and analysis."
 categories: [Python, Bioinformatics, GitHub]
 image: "thumb.webp"
+image-alt: "Logotipo do pipeline de bioinformática ViralQuest"
 
 # Project-specific fields (edit freely)
 status: "Active"           # Active | WIP | Completed

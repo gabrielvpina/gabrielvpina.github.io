@@ -4,6 +4,7 @@ date: "2026-11-17"
 description: "Criação de rede interligada de ciência no Nordeste."
 categories: [Python, Cloud, Data Science]
 image: "thumb.svg"
+image-alt: "Mapa estilizado do Nordeste brasileiro com nós conectados representando a rede Ciência Nordeste"
 
 # Project-specific fields (edit freely)
 status: "Active"           # Active | WIP | Completed

@@ -9,7 +9,7 @@ listing:
   categories: true
   fields: [image, date, title, description, categories]
   page-size: 9
-  grid-columns: 3
+  grid-columns: 2
 ---
 
 ::: {#projects-listing}

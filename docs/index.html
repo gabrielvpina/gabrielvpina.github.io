@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7ebcd8d6d84910df5062aada6d3c69fc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6f3b85083bad1bd5030be3186083beae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-1722ea0060addf4ddb118a751364b5ba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6f3b85083bad1bd5030be3186083beae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a4efc294660320759b9339b714faf17b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1ff21ae397043eb04e73f24076ef60f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a4efc294660320759b9339b714faf17b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -89,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-date','listing-categories','listing-path',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-format","listing-execute","listing-engines","listing-language","listing-title","listing-description","listing-image","listing-categories","listing-date","listing-date-format","listing-author","listing-bibliography","listing-csl","listing-lightbox","listing-toc","listing-number-sections","listing-lang","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-abstract","listing-keywords"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-execute","listing-engines","listing-language","listing-title","listing-description","listing-image","listing-image-alt","listing-categories","listing-date","listing-date-format","listing-author","listing-bibliography","listing-csl","listing-lightbox","listing-toc","listing-number-sections","listing-lang","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-abstract","listing-keywords"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -117,7 +117,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-date','listing-description','listing-path',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
       
-      searchColumns: ["listing-title","listing-date","listing-image","listing-description","listing-categories","listing-target"],
+      searchColumns: ["listing-title","listing-date","listing-image","listing-image-alt","listing-description","listing-categories","listing-target"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -145,7 +145,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-description','listing-categories','listing-path',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-format","listing-execute","listing-engines","listing-language","listing-title","listing-date","listing-description","listing-categories","listing-image","listing-status","listing-github","listing-toc","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-page-layout","listing-title-block-style","listing-body-classes","listing-listing"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-execute","listing-engines","listing-language","listing-title","listing-date","listing-description","listing-categories","listing-image","listing-image-alt","listing-status","listing-github","listing-toc","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-page-layout","listing-title-block-style","listing-body-classes","listing-listing"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -417,11 +417,13 @@ window.Quarto = {
   <div class="desktop-grid">
 
     <!-- ── Hero (janela em destaque) ─────────────────────── -->
-    <div class="retro-window profile-window window-highlight">
+    <div class="retro-window profile-window window-highlight" id="win-profile">
       <div class="window-titlebar">
         <span class="window-title">gabriel_pina.exe</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -452,11 +454,13 @@ window.Quarto = {
     </div>
 
     <!-- ── system.log (terminal) ─────────────────────────── -->
-    <div class="retro-window sysinfo-window">
+    <div class="retro-window sysinfo-window" id="win-system">
       <div class="window-titlebar">
         <span class="window-title">system.log</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -472,7 +476,7 @@ window.Quarto = {
             <dt>affil</dt><dd>UESC — Brazil</dd>
             <dt>degree</dt><dd>MSc. Genetics &amp; Mol. Bio.</dd>
             <dt>boot</dt><dd>2026</dd>
-            <dt>kernel</dt><dd>me.log v2.0.0</dd>
+            <dt>kernel</dt><dd>me.log v2.1.0</dd>
           </dl>
           <div class="palette" aria-hidden="true">
             <span class="sw-1"></span><span class="sw-2"></span><span class="sw-3"></span><span class="sw-4"></span><span class="sw-5"></span><span class="sw-6"></span><span class="sw-7"></span><span class="sw-8"></span>
@@ -483,11 +487,13 @@ window.Quarto = {
     </div>
 
     <!-- ── recent.log (posts) ────────────────────────────── -->
-    <div class="retro-window posts-window">
+    <div class="retro-window posts-window" id="win-posts">
       <div class="window-titlebar">
         <span class="window-title">recent.log</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -497,7 +503,7 @@ window.Quarto = {
 <a class="file-link" href="./posts/using_ai/post.html"><span class="file-date">2026-09-30</span><span class="file-name">Uma IA é seu funcionário, e você é um péssimo chefe</span><span class="file-arrow">→</span><span class="file-tags"><span class="tag">IA</span><span class="tag">LLM</span><span class="tag">Opinion</span></span></a>
 </li>
 <li class="file-entry">
-<a class="file-link" href="./posts/R_language/post.html"><span class="file-date">2026-07-09</span><span class="file-name">Ploglamando em L - Boas pláticas</span><span class="file-arrow">→</span><span class="file-tags"><span class="tag">Data Science</span><span class="tag">R</span><span class="tag">Programing</span></span></a>
+<a class="file-link" href="./posts/R_language/post.html"><span class="file-date">2026-07-09</span><span class="file-name">Ploglamando em L - Boas pláticas</span><span class="file-arrow">→</span><span class="file-tags"><span class="tag">Data Science</span><span class="tag">R</span><span class="tag">Programming</span></span></a>
 </li>
 <li class="file-entry">
 <a class="file-link" href="./posts/why_use_linux/post.html"><span class="file-date">2026-07-03</span><span class="file-name">Seja amigo de um pinguim</span><span class="file-arrow">→</span><span class="file-tags"><span class="tag">Opinion</span><span class="tag">Linux</span><span class="tag">Research</span></span></a>
@@ -512,11 +518,13 @@ window.Quarto = {
     </div>
 
     <!-- ── papers.bib (publicações) ──────────────────────── -->
-    <div class="retro-window pubs-window">
+    <div class="retro-window pubs-window" id="win-pubs">
       <div class="window-titlebar">
         <span class="window-title">papers.bib</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -568,11 +576,13 @@ Lucas Barbosa de Amorim Conceição; João Pedro Nunes Santos; Lucas Yago Melo F
     </div>
 
     <!-- ── ~/projects ────────────────────────────────────── -->
-    <div class="retro-window projects-window">
+    <div class="retro-window projects-window" id="win-projects">
       <div class="window-titlebar">
         <span class="window-title">~/projects</span>
         <div class="window-controls">
-          <span></span><span></span><span></span>
+          <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false" title="Recolher/expandir"></button>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </div>
       </div>
       <div class="window-body">
@@ -608,7 +618,12 @@ Lucas Barbosa de Amorim Conceição; João Pedro Nunes Santos; Lucas Yago Melo F
         </ul>
       </div>
     </div>
-    <div class="taskbar-tab">me.log</div>
+    <nav class="taskbar-tabs" aria-label="Atalhos das janelas">
+      <a class="taskbar-tab is-active" href="#win-profile">gabriel_pina.exe</a>
+      <a class="taskbar-tab" href="#win-posts">recent.log</a>
+      <a class="taskbar-tab" href="#win-pubs">papers.bib</a>
+      <a class="taskbar-tab" href="#win-projects">~/projects</a>
+    </nav>
     <div class="taskbar-spacer"></div>
     <div class="taskbar-clock" id="taskbar-clock">00:00</div>
   </div>
@@ -626,40 +641,66 @@ Lucas Barbosa de Amorim Conceição; João Pedro Nunes Santos; Lucas Yago Melo F
   updateClock();
   setInterval(updateClock, 30000);
 
-  // Menu START funcional
+  // Menu START funcional + Window Shade + Abas da taskbar
   (() => {
     const btn = document.getElementById('taskbar-start');
     const menu = document.getElementById('start-menu');
     const themeBtn = document.getElementById('start-theme-toggle');
-    if (!btn || !menu) return;
 
     function setOpen(open) {
+      if (!btn || !menu) return;
       menu.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
     }
 
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setOpen(menu.hidden);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) setOpen(false);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.hidden) {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        if (window.quartoToggleColorScheme) window.quartoToggleColorScheme();
-        setOpen(false);
+    if (btn && menu) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(menu.hidden);
       });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          if (window.quartoToggleColorScheme) window.quartoToggleColorScheme();
+          setOpen(false);
+        });
+      }
     }
+
+    // Window Shade (recolhe/expande janelas retrô)
+    document.querySelectorAll('.retro-window .win-shade').forEach((shadeBtn) => {
+      shadeBtn.addEventListener('click', () => {
+        const win = shadeBtn.closest('.retro-window');
+        if (!win) return;
+        const shaded = win.classList.toggle('is-shaded');
+        shadeBtn.setAttribute('aria-pressed', String(shaded));
+      });
+    });
+
+    // Abas clicáveis da taskbar (reabre se recolhida e marca como ativa)
+    const tabs = [...document.querySelectorAll('.taskbar-tab')];
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const target = document.querySelector(tab.getAttribute('href'));
+        if (target && target.classList.contains('is-shaded')) {
+          target.classList.remove('is-shaded');
+          target.querySelector('.win-shade')?.setAttribute('aria-pressed', 'false');
+        }
+      });
+    });
   })();
 </script>
 

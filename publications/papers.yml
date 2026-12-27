@@ -2,6 +2,7 @@
   date: 2026-12-15
   path: "https://doi.org/10.1016/j.fgb.2026.104133"
   image: "../papers_thumbs/laiana-paper.jpg"
+  image-alt: "Figura de endogenização viral em genomas de fungos Ascomycota"
   description: "Laiana Pinheiro de Lima; João Pedro Nunes Santos; Jonatha dos Santos Silva; Lucas Yago Melo Ferreira; Gabriel Victor Pina Rodrigues; Lara Beatriz Correia Moreira de Vasconcelos; Daniele Santos de Sousa; Jadergudson Pereira; Wilson Barros Luiz; Luciene Cristina Gastalho Campos Luiz et al."
   categories: [Genomics, Bioinformatics, Fungi]
   target: _blank
@@ -10,6 +11,7 @@
   date: 2026-11-25
   path: "https://doi.org/10.3390/biology15232176"
   image: "../papers_thumbs/phlebotomine_virome.webp"
+  image-alt: "Mapa global e caracterização metatranscriptômica do viroma de flebotomíneos"
   description: "David Gabriel Nascimento Souza; João Pedro Nunes Santos; Lucas Barbosa de Amorim Conceição; David Willian Oliveira dos Santos; **Gabriel Victor Pina Rodrigues**; Joannan Lima Silva; João Paulo de Jesus Bomfim; Lucas Diego Mota Meneses; Eric Roberto Guimarães Rocha Aguiar"
   categories: [Virology, Bioinformatics, Arthropod]
   target: _blank
@@ -18,6 +20,7 @@
   date: 2026-02-10
   path: "https://doi.org/10.1186/s12859-026-06391-6"
   image: "../papers_thumbs/viralquest.webp"
+  image-alt: "Fluxograma do pipeline ViralQuest para análise de sequências virais"
   description: "**Gabriel Victor Pina Rodrigues**; Lucas Yago Melo Ferreira; Eric Roberto Guimarães Rocha Aguiar"
   categories: [Virology, Bioinformatics, Pipeline]
   target: _blank
@@ -26,6 +29,7 @@
   date: 2026-02-05
   path: "https://doi.org/10.1186/s13100-026-00393-0"
   image: "../papers_thumbs/EVE_bombus.webp"
+  image-alt: "Análise de elementos virais endógenos em espécies de abelhas Bombus"
   description: "Lucas Barbosa de Amorim Conceição; João Pedro Nunes Santos; Lucas Yago Melo Ferreira; **Gabriel Victor Pina Rodrigues**; Marco Antônio Costa; Eric Roberto Guimarães Rocha Aguiar "
   categories: [Virology, Arthropod, EVEs]
   target: _blank
@@ -34,6 +38,7 @@
   date: 2025-06-19
   path: "https://doi.org/10.3390/ncrna11030048"
   image: "../papers_thumbs/mirna_mquad.webp"
+  image-alt: "Gráficos de caracterização de miRNAs da abelha Melipona quadrifasciata"
   description: "Dalliane Oliveira Soares; Lucas Yago Melo Ferreira; **Gabriel Victor Pina Rodrigues**; João Pedro Nunes Santos; Ícaro Santos Lopes; Lucas Barbosa de Amorim Conceição; Tatyana Chagas Moura; Isaque João da Silva de Faria; Roenick Proveti Olmo; Weyder Cristiano Santana *et al.*"
   categories: [Arthropod, miRNAs, Genomics]
   target: _blank
@@ -43,6 +48,7 @@
   date: 2025-04-01
   path: "https://www.mdpi.com/1999-4915/17/5/624"
   image: "../papers_thumbs/cocoa_virus.webp"
+  image-alt: "Viroma de Theobroma cacao identificado em bibliotecas públicas de RNA-Seq"
   description: "**Gabriel Victor Pina Rodrigues**; João Pedro Nunes Santos; Lucas Yago Melo Ferreira; Lucas Barbosa de Amorim Conceição; Joel Augusto Moura Porto; Eric Roberto Guimarães Rocha Aguiar"
   categories: [Virology, Cocoa, Bioinformatics]
   target: _blank
@@ -52,6 +58,7 @@
   date: 2024-09-18
   path: "https://doi.org/10.1099/jmm.0.001891"
   image: "../papers_thumbs/janna.webp"
+  image-alt: "Resultados de atividade antimicrobiana de polimixina combinada com óleo essencial"
   description: "Andressa Leite Ferraz de Melo, Luana Rossato, Jannaína Velasques, Virginia Lopes de Sousa, **Gabriel Victor Pina Rodrigues**, Cláudia Andrea Lima Cardoso, Julia Pimentel Arantes, Bruno Fernandes Lima, Simone Simionatto"
   categories: [Antimicrobial Activity]
   target: _blank
@@ -61,6 +68,7 @@
   date: 2024-07-31
   path: "https://doi.org/10.3390/v16081226"
   image: "../papers_thumbs/ferment.webp"
+  image-alt: "Análise do viroma de microrganismos associados à fermentação do cacau"
   description: "João Pedro Nunes Santos; **Gabriel Victor Pina Rodrigues**; Lucas Yago Melo Ferreira; Gabriel Pereira Monteiro; Paula Luize Camargo Fonseca; Ícaro Santos Lopes; Brenno Santos Florêncio; Aijalon Brito da Silva Junior; Paulo Eduardo Ambrósio; Carlos Priminho Pirovani et al."
   categories: [Virology, Cocoa, Bioinformatics]
   target: _blank

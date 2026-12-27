@@ -1,0 +1,37 @@
+---
+title: ""
+page-layout: custom
+toc: false
+body-classes: retro-desktop-body
+---
+
+```{=html}
+<div class="retro-desktop">
+  <div class="notfound-wrap">
+    <section class="retro-window sysinfo-window" aria-label="Página não encontrada">
+      <div class="window-titlebar">
+        <span class="window-title">kernel.panic :: 404</span>
+        <div class="window-controls">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="terminal">
+          <p class="terminal-prompt"><b>gabrielvpina@me.log</b>:~$ ls -la requested_page</p>
+          <p class="notfound-code">404 :: ENOENT</p>
+          <p>ls: cannot access requested_page: No such file or directory.</p>
+          <p>The file may have been moved, renamed, or never existed on this filesystem.</p>
+          <p class="terminal-prompt cursor"><b>gabrielvpina@me.log</b>:~$ cd ~ </p>
+        </div>
+      </div>
+      <div class="window-footer">
+        <a class="retro-btn" href="/posts/">/posts</a>
+        <a class="retro-btn" href="/projects/">/projects</a>
+        <a class="retro-btn retro-btn-primary" href="/">← cd ~ (home)</a>
+      </div>
+    </section>
+  </div>
+</div>
+```

@@ -3,7 +3,8 @@ title: Árvore de Decisão - Introdução
 description: "Uma introdução prática a árvores de decisão em R, aplicada a um relatório de Ciência de Dados."
 
 image: "decision_tree.png"
-categories: [Machine-learning, Tutorial, R]
+image-alt: "Diagrama de uma árvore de decisão para escolha de tipo de veículo"
+categories: [Machine Learning, Tutorial, R]
 
 date: 2025-11-11
 date-format: "long"
@@ -19,7 +20,7 @@ author:
       - name: Universidade Estadual de Santa Cruz
         city: Ilhéus
         state: Bahia
-        url: www.uesc.br
+        url: https://www.uesc.br
 
 abstract: > 
   Relatório formal de análise de dados da Disciplina "Ciência de Dados", ministrada pelo Professor Eric Roberto Guimarãers Rocha Aguiar e tendo como aluno de Estágio em Docência Gabriel Victor Pina Rodrigues. O presente relatório foi criado utilizando a plataforma Quarto® com linguagem R.

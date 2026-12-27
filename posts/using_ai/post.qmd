@@ -3,6 +3,7 @@ title: Uma IA é seu funcionário, e você é um péssimo chefe
 description: "Como um recurso intelectual valioso pode ser desperdiçado facilmente."
 
 image: "thumb.webp"
+image-alt: "Cena de robô e operadora de computador ilustrando o texto sobre trabalhar com IA"
 categories: [IA, LLM, Opinion]
 
 date: "2026-09-30"
@@ -19,7 +20,7 @@ author:
       - name: Universidade Estadual de Santa Cruz
         city: Ilhéus
         state: Bahia
-        url: www.uesc.br
+        url: https://www.uesc.br
 
 bibliography: refs.bib
 csl: abnt.csl
