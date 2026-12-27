@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7ebcd8d6d84910df5062aada6d3c69fc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f7aa31a6813be769ffef0348005fc436.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-91f6d923de3d031a704e61a9330d3f5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f7aa31a6813be769ffef0348005fc436.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6f3b85083bad1bd5030be3186083beae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1722ea0060addf4ddb118a751364b5ba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6f3b85083bad1bd5030be3186083beae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -440,10 +440,10 @@ window.Quarto = {
               <li>UESC — Bahia, Brazil</li>
             </ul>
             <div class="social-row">
-              <a class="retro-btn" href="https://linkedin.com/in/gabriel-rodrigues-008419210/" target="_blank">LinkedIn</a>
-              <a class="retro-btn" href="https://lattes.cnpq.br/6691808758719803" target="_blank">Lattes</a>
-              <a class="retro-btn" href="https://github.com/gabrielvpina" target="_blank">GitHub</a>
-              <a class="retro-btn" href="https://orcid.org/0009-0005-2294-2845" target="_blank">ORCID</a>
+              <a class="retro-btn" href="https://linkedin.com/in/gabriel-rodrigues-008419210/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="retro-btn" href="https://lattes.cnpq.br/6691808758719803" target="_blank" rel="noopener">Lattes</a>
+              <a class="retro-btn" href="https://github.com/gabrielvpina" target="_blank" rel="noopener">GitHub</a>
+              <a class="retro-btn" href="https://orcid.org/0009-0005-2294-2845" target="_blank" rel="noopener">ORCID</a>
               <a class="retro-btn retro-btn-primary" href="about/">→ about me</a>
             </div>
           </div>
@@ -474,10 +474,10 @@ window.Quarto = {
             <dt>boot</dt><dd>2026</dd>
             <dt>kernel</dt><dd>me.log v2.0.0</dd>
           </dl>
-          <div class="palette">
-            <span style="background:#1c1a22"></span><span style="background:#ec6f5b"></span><span style="background:#4fbf7a"></span><span style="background:#f0c24b"></span><span style="background:#7247e6"></span><span style="background:#b39bff"></span><span style="background:#e7dfcc"></span><span style="background:#fbf8f1"></span>
+          <div class="palette" aria-hidden="true">
+            <span class="sw-1"></span><span class="sw-2"></span><span class="sw-3"></span><span class="sw-4"></span><span class="sw-5"></span><span class="sw-6"></span><span class="sw-7"></span><span class="sw-8"></span>
           </div>
-          <p class="terminal-prompt cursor" style="margin:12px 0 0"><b>gabrielvpina@me.log</b>:~$ </p>
+          <p class="terminal-prompt cursor"><b>gabrielvpina@me.log</b>:~$ </p>
         </div>
       </div>
     </div>
@@ -592,7 +592,22 @@ Lucas Barbosa de Amorim Conceição; João Pedro Nunes Santos; Lucas Yago Melo F
 
   <!-- ── Barra de tarefas ──────────────────────────────────── -->
   <div class="retro-taskbar">
-    <button class="taskbar-start">▶ START</button>
+    <div class="taskbar-start-wrap">
+      <button class="taskbar-start" id="taskbar-start" type="button" aria-expanded="false" aria-controls="start-menu">▶ START</button>
+      <div class="start-menu" id="start-menu" role="menu" hidden="">
+        <div class="start-menu-header">me.log :: menu</div>
+        <ul class="start-menu-list">
+          <li><a class="start-menu-item" role="menuitem" href="posts/"><span>/posts</span><span>→</span></a></li>
+          <li><a class="start-menu-item" role="menuitem" href="publications/"><span>/publications</span><span>→</span></a></li>
+          <li><a class="start-menu-item" role="menuitem" href="projects/"><span>/projects</span><span>→</span></a></li>
+          <li><a class="start-menu-item" role="menuitem" href="about/"><span>/about</span><span>→</span></a></li>
+          <li><a class="start-menu-item" role="menuitem" href="projects/poemas-soltos/"><span>poemas.crt</span><span>→</span></a></li>
+          <li class="start-menu-sep" role="separator"></li>
+          <li><button class="start-menu-item" id="start-theme-toggle" role="menuitem" type="button"><span>toggle theme</span><span>☀/☾</span></button></li>
+          <li><a class="start-menu-item" role="menuitem" href="https://github.com/gabrielvpina" target="_blank" rel="noopener"><span>github</span><span>↗</span></a></li>
+        </ul>
+      </div>
+    </div>
     <div class="taskbar-tab">me.log</div>
     <div class="taskbar-spacer"></div>
     <div class="taskbar-clock" id="taskbar-clock">00:00</div>
@@ -610,6 +625,42 @@ Lucas Barbosa de Amorim Conceição; João Pedro Nunes Santos; Lucas Yago Melo F
   }
   updateClock();
   setInterval(updateClock, 30000);
+
+  // Menu START funcional
+  (() => {
+    const btn = document.getElementById('taskbar-start');
+    const menu = document.getElementById('start-menu');
+    const themeBtn = document.getElementById('start-theme-toggle');
+    if (!btn || !menu) return;
+
+    function setOpen(open) {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(menu.hidden);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        if (window.quartoToggleColorScheme) window.quartoToggleColorScheme();
+        setOpen(false);
+      });
+    }
+  })();
 </script>
 
 

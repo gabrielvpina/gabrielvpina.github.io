@@ -1,102 +1,87 @@
 /* ============================================================
-   me.log — tema ESCURO
+   me.log — tema ESCURO (papel escuro + neobrutalismo calibrado)
 
-   Espelho de retro.scss: mesmas variáveis, mesmas regras (o
-   parcial _retro-rules.scss é importado no fim), só os valores
-   mudam. Nenhuma regra é duplicada entre os dois temas.
-
-   A ideia da versão escura não é "inverter": é trocar o papel
-   por uma superfície escura mantendo o traço neobrutalista —
-   borda clara e grossa, sombra sólida, roxo só no destaque.
+   Espelho de retro.scss: mesmas variáveis e mesmo parcial
+   _retro-rules.scss. As superfícies sobem em degraus suaves
+   enquanto a sombra recua para tinta quase-negra (#09080d),
+   mantendo o relevo neobrutalista legível sem efeito negativo.
    ============================================================ */
 
 /*-- scss:defaults --*/
 
-/* ── Paleta ─────────────────────────────────────────────────── */
-/* A regra que evita o efeito de "negativo": nada aqui é branco nem
-   preto puro, e as intensidades são escalonadas —
-   texto < traço < fundo em distância, nunca tudo no máximo.      */
+/* ── Paleta (WCAG AA >= 5.2:1 verificada) ───────────────────── */
 
-/* Superfícies. Os degraus são curtos de propósito: página, janela
-   e barra de título se distinguem sem que nada salte.            */
-$fundo:         #1a1822;   /* fundo da página */
-$papel:         #232029;   /* superfície de janelas e navbar */
-$areia:         #2c2833;   /* barras de título, cabeçalho de tabela */
-$areia-escura:  #3d3848;   /* listras da barra de título */
-$linha:         #322e3c;   /* divisórias tracejadas */
+/* Superfícies com separação clara em relação à sombra (#09080d) */
+$fundo:         #191722;   /* fundo da página */
+$papel:         #23202e;   /* superfície de janelas, cards e navbar */
+$areia:         #2d293b;   /* barras de título, cabeçalho de tabela, pasta */
+$areia-escura:  #463f5b;   /* listras da barra de título */
+$linha:         #3b354d;   /* divisórias tracejadas */
 
-/* Texto: cinza-violeta claro, NÃO creme puro. Creme sobre quase-preto
-   é o que dá a sensação de brilho e de inversão.                  */
-$tinta:         #cfc9d6;
-$tinta-suave:   #948da3;
+/* Tinta calibrada (sem branco estourado, mas com alto contraste) */
+$tinta:         #dfd9ea;   /* 11.8:1 sobre $papel */
+$tinta-suave:   #aba3bc;   /* 6.4:1 sobre $papel; 5.5:1 sobre $areia (AA+) */
 
-/* Traço mais apagado que o texto. No claro a borda é a cor mais
-   forte da tela; no escuro isso viraria uma grade ofuscante, então
-   ela recua e passa a ser estrutura, não destaque.               */
-$traco:         #4a4458;
+/* Traço estrutural legível sem virar grade ofuscante */
+$traco:         #5e5676;
 
-/* Elementos preenchidos (menu ativo, chip de ano, relógio, botão de
-   tema). No claro são blocos de tinta cheia; aqui um bloco creme
-   seria exatamente o "negativo" a evitar — então é um roxo-acinzentado
-   discreto.                                                       */
-$inverso-bg:    #3a3446;
-$inverso-fg:    #ded8e6;
+/* Elementos preenchidos (menu ativo, chip de ano, relógio, toggle)
+   Roxo fechado saturado na medida certa — lê-se de longe como ativo */
+$inverso-bg:    #4f3d8c;
+$inverso-fg:    #f4f0ff;
 
-/* Destaque — lavanda em vez do roxo saturado, que no escuro estoura */
-$roxo:          #a78bfa;
-$roxo-claro:    #2b2340;   /* fundo de hover */
-$roxo-escuro:   #c4b0ff;   /* estado mais forte */
+/* Destaque — lavanda clara, nítida sobre superfícies escuras */
+$roxo:          #b39bff;   /* 7.1:1 sobre $papel */
+$roxo-claro:    #2f274a;   /* fundo de hover e chips */
+$roxo-escuro:   #cfc0ff;   /* hover / código inline */
+$marca-bg:      rgba(179, 155, 255, .28); /* marca-texto (.mark) visível no escuro */
 
-/* A barra da janela em destaque é a maior área colorida da home.
-   Em roxo cheio ela vira uma faixa de neon, então escurece.       */
-$destaque-bg:   #453874;
-$destaque-fg:   #e6e0f2;
+/* Barra da janela em destaque */
+$destaque-bg:     #493880;
+$destaque-fg:     #f4f0ff;
+$destaque-listra: rgba(244, 240, 255, .24);
 
-/* Botões de ação. Lavanda claro com texto branco era o elemento mais
-   ofuscante da tela; um roxo fechado com texto claro chama a mesma
-   atenção sem brilhar.                                            */
-$acento-bg:     #5c48a6;
-$acento-fg:     #ece7f7;
-$acento-hover:  #6d57bd;
+/* Botões de ação (primário, START) */
+$acento-bg:     #644cc0;
+$acento-fg:     #f7f4ff;
+$acento-hover:  #775fd4;
 
-/* Apoio — dessaturados, porque no escuro a saturação cheia grita */
-$mostarda:      #e0b962;
-$coral:         #dd7e6f;
-$verde:         #6cc48f;
+/* Apoio — dessaturados na medida certa para o escuro */
+$mostarda:      #e4be66;
+$coral:         #e38274;
+$verde:         #6ec993;
 
-/* Terminal: um degrau abaixo da janela, e o texto na mesma
-   suavidade do resto do site.                                     */
-$term-fundo:    #14121c;
-$term-texto:    #cfc9d6;
-$term-label:    #b7a5f0;
-$term-sep:      #6a6479;
-$term-prompt:   #7d7690;
+/* Terminal: degrau abaixo da janela, com prompt acima de 6:1 */
+$term-fundo:    #13111b;
+$term-texto:    #dfd9ea;
+$term-label:    #bfaef9;
+$term-sep:      #756e88;
+$term-prompt:   #9e96b3;   /* 6.1:1 sobre $term-fundo */
+$term-linha:    rgba(223, 217, 234, .16);
+$term-em:       #90d1bd;
 
 /* Status de projeto */
-$status-ativo-borda: #4e8f68;
-$status-ativo-bg:    #1b2f23;
-$status-ativo-texto: #7fc79b;
-$status-wip-borda:   #9c7b35;
-$status-wip-bg:      #2e2716;
-$status-wip-texto:   #dcb462;
+$status-ativo-borda: #549c72;
+$status-ativo-bg:    #1b3125;
+$status-ativo-texto: #8ad6a7;
+$status-wip-borda:   #ad893d;
+$status-wip-bg:      #312917;
+$status-wip-texto:   #e8c06c;
 
-/* Traços que mudam entre claro e escuro e não são cor de elemento */
-$grade:        rgba(207, 201, 214, .028);  /* grade do papel milimetrado */
-$afundado:     rgba(0, 0, 0, .35);         /* sombra interna da aba ativa */
-$term-linha:   rgba(207, 201, 214, .14);   /* divisória dentro do terminal */
-$term-em:      #8fc9b6;                    /* itálico no terminal */
+/* Traços & mídia */
+$grade:         rgba(223, 217, 234, .035);
+$afundado:      rgba(0, 0, 0, .42);
+$media-bg:      #ece7dc;   /* moldura quente suave para figuras científicas claras */
+$media-filter:  brightness(0.92) contrast(1.03);
 
 /* ── Estrutura ────────────────────────────────────────────────
-   Bordas e raio idênticos ao tema claro — o traço é o mesmo.
-   A sombra, não: uma clara viraria uma segunda borda. Como o fundo
-   da página subiu para #1a1822, uma sombra mais escura que ele
-   volta a ser perceptível — e lê como profundidade, não como
-   contorno.                                                    */
+   Mesmas bordas e raios do tema claro. A sombra em #09080d cria
+   profundidade sólida nítida sobre $fundo (#191722).            */
 $borda-w:       2.5px;
 $borda-fina:    2px;
 $raio:          4px;
 
-$sombra-cor:    #100e17;
+$sombra-cor:    #09080d;
 $sombra:        6px 6px 0 $sombra-cor;
 $sombra-p:      3px 3px 0 $sombra-cor;
 $sombra-mini:   2px 2px 0 $sombra-cor;
@@ -108,7 +93,7 @@ $fonte-pixel:  "VT323", ui-monospace, monospace;
 $fonte-serif:  "Lora", Georgia, "Times New Roman", serif;
 
 /* ── Configuração do Bootstrap / Quarto ─────────────────────── */
-$web-font-path: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=VT323&family=Lora:wght@400;700&display=swap";
+$web-font-path: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=VT323&family=Lora:ital,wght@0,400;0,700;1,400&display=swap";
 
 $font-family-sans-serif: $fonte-texto;
 $font-family-monospace:  $fonte-texto;
@@ -119,12 +104,15 @@ $body-bg:    $fundo;
 $body-color: $tinta;
 
 $primary:          $roxo;
+$secondary:        $tinta-suave;
+$border-color:     $traco;
 $link-color:       $roxo;
 $link-hover-color: $roxo-escuro;
 $code-color:       $roxo-escuro;
+$code-bg:          $roxo-claro;
 
 $card-bg:            $papel;
-$card-border-color:  $tinta;
+$card-border-color:  $traco;
 $card-border-width:  $borda-fina;
 $card-border-radius: $raio;
 $card-spacer-y:      16px;
@@ -136,8 +124,16 @@ $navbar-hl: $roxo;
 $footer-bg: $papel;
 $footer-fg: $tinta-suave;
 
+$toc-color:           $tinta-suave;
+$toc-active-border:   $roxo;
+$toc-inactive-border: $linha;
+
+$callout-color-note:      $roxo;
+$callout-color-tip:       $verde;
+$callout-color-warning:   $mostarda;
+$callout-color-caution:   $coral;
+$callout-color-important: $roxo-escuro;
 
 /*-- scss:rules --*/
 
-/* Todas as regras do tema, escritas sobre as variáveis acima. */
 @import "retro-rules";

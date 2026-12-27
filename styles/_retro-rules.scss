@@ -21,16 +21,20 @@
 
   --tinta:         #{$tinta};
   --tinta-suave:   #{$tinta-suave};
+  --traco:         #{$traco};
+  --inverso-bg:    #{$inverso-bg};
+  --inverso-fg:    #{$inverso-fg};
 
   --roxo:          #{$roxo};
   --roxo-claro:    #{$roxo-claro};
   --roxo-escuro:   #{$roxo-escuro};
+  --marca-bg:      #{$marca-bg};
 
   --mostarda:      #{$mostarda};
   --coral:         #{$coral};
   --verde:         #{$verde};
 
-  --borda:         #{$borda-w} solid #{$tinta};
+  --borda:         #{$borda-w} solid #{$traco};
   --sombra:        #{$sombra};
   --sombra-p:      #{$sombra-p};
   --raio:          #{$raio};
@@ -62,10 +66,27 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -.4px;
 }
 
-/* Marca-texto roxo — usar com moderação */
+/* Marca-texto roxo — calibrado para claro e escuro */
 .mark {
-  background: linear-gradient(transparent 55%, $roxo-claro 55%);
-  padding: 0 2px;
+  background: linear-gradient(transparent 52%, $marca-bg 52%);
+  color: inherit;
+  padding: 0 3px;
+}
+
+/* Numerais tabulares em datas, relógio, contadores e tabelas */
+.file-date,
+.pub-year,
+.listing-date,
+.taskbar-clock,
+.quarto-category-count,
+table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Foco visível coerente com a estética retrô */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px dashed $roxo;
+  outline-offset: 2px;
 }
 
 /* ── Navbar (barra de menus) ────────────────────────────────── */
@@ -109,14 +130,16 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
   padding: 6px 12px;
   border: 2px solid transparent;
-  border-radius: 0;
-  transition: background .12s, border-color .12s;
+  border-radius: $raio;
+  transition: background .13s cubic-bezier(.22, 1, .36, 1), border-color .13s cubic-bezier(.22, 1, .36, 1);
 }
 
-.navbar .nav-link:hover {
-  color: $tinta;
-  border-color: $traco;
-  background: $roxo-claro;
+.navbar-toggler {
+  background: $papel;
+  border: 2px solid $traco;
+  border-radius: $raio;
+  box-shadow: $sombra-mini;
+  padding: 5px 8px;
 }
 
 /* Página atual: bloco preenchido, como na barra de menus do exemplo */
@@ -160,12 +183,6 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: $raio;
   box-shadow: $sombra-mini;
   transition: background .1s, transform .1s, box-shadow .1s;
-}
-
-.navbar .quarto-navigation-tool:hover,
-.navbar .aa-DetachedSearchButton:hover {
-  background: $roxo-claro;
-  color: $tinta;
 }
 
 .navbar .quarto-navigation-tool:active,
@@ -278,11 +295,44 @@ body:not(.retro-desktop-body) main table td {
   border-bottom: 1.5px dashed $linha;
 }
 
+/* Citações e callouts na mesma gramática retrô */
+body:not(.retro-desktop-body) main blockquote {
+  margin: 1.4rem 0;
+  padding: 14px 18px;
+  background: $fundo;
+  border: $borda-fina solid $traco;
+  border-left: 6px solid $roxo;
+  border-radius: $raio;
+  box-shadow: $sombra-mini;
+  color: $tinta;
+}
+
+body:not(.retro-desktop-body) main blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+body:not(.retro-desktop-body) main .callout {
+  background: $fundo;
+  border: $borda-fina solid $traco;
+  border-left-width: 6px;
+  border-radius: $raio;
+  box-shadow: $sombra-mini;
+}
+
+/* Evita overflow horizontal em equações longas no mobile */
+mjx-container[display="true"],
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 4px;
+}
+
 /* Imagens dos posts respeitam a largura do container */
 body:not(.retro-desktop-body) main img {
   max-width: 100%;
   height: auto;
   border-radius: $raio;
+  filter: $media-filter;
 }
 
 /* ── Título das páginas internas ────────────────────────────── */
@@ -391,13 +441,15 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 /* Grade de janelas, alinhada ao container do Bootstrap */
 .desktop-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 28px;
   max-width: 1180px;
   margin: 0 auto;
   width: 100%;
 }
+
+.desktop-grid > * { min-width: 0; }
 
 /* ── Componente base: janela ────────────────────────────────── */
 .retro-window {
@@ -510,7 +562,7 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 .window-highlight .window-titlebar::after {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, .55) 0 2px,
+    $destaque-listra 0 2px,
     transparent 2px 4px
   );
 }
@@ -520,10 +572,12 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 
 .hero {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 40px;
   align-items: center;
 }
+
+.hero > * { min-width: 0; }
 
 .hero-photo {
   position: relative;
@@ -614,15 +668,7 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   text-decoration: none !important;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform .1s, box-shadow .1s, background .1s;
-}
-
-.retro-btn:hover {
-  background: $roxo-claro;
-  color: $tinta;
-  text-decoration: none !important;
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 $sombra-cor;
+  transition: transform .13s cubic-bezier(.22, 1, .36, 1), box-shadow .13s cubic-bezier(.22, 1, .36, 1), background .13s cubic-bezier(.22, 1, .36, 1);
 }
 
 /* Afunda exatamente o tamanho da sombra */
@@ -636,8 +682,6 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   color: $acento-fg;
   border-color: $traco;
 }
-
-.retro-btn-primary:hover { background: $acento-hover; color: $acento-fg; }
 
 .retro-btn:focus-visible {
   outline: 2.5px dashed $roxo;
@@ -706,7 +750,7 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   margin: 0;
 }
 
-/* Faixa de cores, como no neofetch */
+/* Faixa de cores dinâmica (acompanha os tokens do tema ativo) */
 .palette {
   display: flex;
   gap: 0;
@@ -716,6 +760,19 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 .palette span {
   width: 22px;
   height: 12px;
+}
+
+.palette .sw-1 { background: $fundo; border: 1px solid $term-linha; }
+.palette .sw-2 { background: $coral; }
+.palette .sw-3 { background: $verde; }
+.palette .sw-4 { background: $mostarda; }
+.palette .sw-5 { background: $roxo; }
+.palette .sw-6 { background: $term-label; }
+.palette .sw-7 { background: $areia; }
+.palette .sw-8 { background: $papel; border: 1px solid $term-linha; }
+
+.terminal-prompt.cursor {
+  margin: 12px 0 0;
 }
 
 .cursor::after {
@@ -754,10 +811,8 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   padding: 16px 22px;
   text-decoration: none !important;
   color: $tinta;
+  transition: background .13s cubic-bezier(.22, 1, .36, 1);
 }
-
-.file-link:hover { background: $roxo-claro; color: $tinta; }
-.file-link:hover .file-arrow { transform: translateX(4px); color: $roxo; }
 
 .file-date {
   font-family: $fonte-pixel;
@@ -866,13 +921,7 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   box-shadow: $sombra-p;
   text-decoration: none !important;
   color: $tinta;
-  transition: transform .1s, box-shadow .1s;
-}
-
-.project-card:hover {
-  color: $tinta;
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 $sombra-cor;
+  transition: transform .13s cubic-bezier(.22, 1, .36, 1), box-shadow .13s cubic-bezier(.22, 1, .36, 1), background .13s cubic-bezier(.22, 1, .36, 1);
 }
 
 .project-card-desc {
@@ -908,8 +957,9 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 
 .project-card-meta::before { content: "● "; color: $roxo; }
 
-/* ── Barra de tarefas ───────────────────────────────────────── */
+/* ── Barra de tarefas + Start Menu funcional ────────────────── */
 .retro-taskbar {
+  position: relative;
   max-width: 1180px;
   margin: 28px auto 0;
   width: 100%;
@@ -924,6 +974,10 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   font-size: .82rem;
 }
 
+.taskbar-start-wrap {
+  position: relative;
+}
+
 .taskbar-start {
   padding: 5px 14px;
   background: $acento-bg;
@@ -935,14 +989,79 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   font-weight: 600;
   font-size: .82rem;
   cursor: pointer;
-  transition: transform .1s, box-shadow .1s;
+  transition: transform .12s cubic-bezier(.22, 1, .36, 1), box-shadow .12s cubic-bezier(.22, 1, .36, 1), background .12s cubic-bezier(.22, 1, .36, 1);
 }
 
-.taskbar-start:hover { background: $acento-hover; }
-
+.taskbar-start[aria-expanded="true"],
 .taskbar-start:active {
   transform: translate(2px, 2px);
   box-shadow: none;
+}
+
+.start-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  z-index: 40;
+  min-width: 230px;
+  background: $papel;
+  border: $borda-w solid $traco;
+  border-radius: $raio;
+  box-shadow: $sombra;
+  overflow: hidden;
+  transform-origin: bottom left;
+  animation: start-pop .16s cubic-bezier(.22, 1, .36, 1);
+}
+
+.start-menu[hidden] { display: none; }
+
+@keyframes start-pop {
+  from { opacity: 0; transform: translateY(6px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.start-menu-header {
+  padding: 6px 12px;
+  background: $destaque-bg;
+  color: $destaque-fg;
+  border-bottom: $borda-fina solid $traco;
+  font-family: $fonte-pixel;
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+.start-menu-list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.start-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: $raio;
+  color: $tinta;
+  font-family: $fonte-texto;
+  font-size: .82rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background .12s cubic-bezier(.22, 1, .36, 1), border-color .12s cubic-bezier(.22, 1, .36, 1);
+}
+
+.start-menu-sep {
+  height: 0;
+  margin: 4px 6px;
+  border-top: 1.5px dashed $linha;
 }
 
 .taskbar-tab {
@@ -1012,12 +1131,7 @@ $linhas-autores:    3;
   border: $borda-w solid $traco;
   border-radius: $raio;
   box-shadow: $sombra;
-  transition: transform .15s ease, box-shadow .15s ease, rotate .15s ease;
-}
-
-.quarto-grid-link:hover .quarto-grid-item.card {
-  transform: translate(-4px, -4px);
-  box-shadow: 10px 10px 0 $sombra-cor;
+  transition: transform .16s cubic-bezier(.22, 1, .36, 1), box-shadow .16s cubic-bezier(.22, 1, .36, 1);
 }
 
 .quarto-grid-link:active .quarto-grid-item.card {
@@ -1053,9 +1167,16 @@ $linhas-autores:    3;
   height: auto !important;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  filter: $media-filter;
   margin: 0;
   border: 0;
   border-radius: 0;
+}
+
+/* /projects usa 2:1 para exibir banners largos (ex.: ViralQuest) sem cortar */
+body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item .card-img-top img,
+body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
+  aspect-ratio: 2 / 1;
 }
 
 /* Corpo — estica até o fim para o rodapé encostar na base */
@@ -1068,7 +1189,7 @@ $linhas-autores:    3;
   background: $papel;
 }
 
-/* Título cortado em N linhas, para a grade não desalinhar */
+/* Título e descrição cortados em N linhas sem reservar vão vazio artificial */
 .quarto-grid-item .listing-title,
 .quarto-grid-item .card-title {
   display: -webkit-box;
@@ -1077,7 +1198,6 @@ $linhas-autores:    3;
   line-clamp: $linhas-titulo;
   overflow: hidden;
   margin: 0;
-  min-height: calc(#{$linhas-titulo} * 1.3em);
   font-family: $fonte-titulo;
   font-size: 1.05rem;
   font-weight: 700;
@@ -1094,10 +1214,6 @@ $linhas-autores:    3;
   line-clamp: $linhas-descricao;
   overflow: hidden;
   margin: 0;
-  /* Altura reservada em vez de flex: com "flex: 1" a altura imposta
-     pelo flex vence o -webkit-line-clamp e o texto e cortado no meio
-     da linha, sem reticencias.                                     */
-  min-height: calc(#{$linhas-descricao} * 1.5em);
   font-size: .86rem;
   line-height: 1.5;
   color: $tinta-suave;
@@ -1183,11 +1299,7 @@ $linhas-autores:    3;
 .posts-jornal .quarto-grid-item.card {
   border-width: $borda-fina;
   border-radius: 0;
-  box-shadow: 4px 4px 0 $areia-escura;
-}
-
-.posts-jornal .quarto-grid-link:hover .quarto-grid-item.card {
-  box-shadow: 8px 8px 0 $sombra-cor;
+  box-shadow: 4px 4px 0 $sombra-cor;
 }
 
 /* Linha de edição */
@@ -1219,24 +1331,22 @@ $linhas-autores:    3;
   font-family: $fonte-serif;
   font-size: 1.22rem;
   line-height: 1.22;
-  min-height: calc(#{$linhas-titulo} * 1.22em);
 }
 
-/* Olho do texto, com capitular */
+/* Olho do texto, com capitular equilibrada */
 .posts-jornal .quarto-grid-item .listing-description {
   font-family: $fonte-serif;
-  font-size: .88rem;
+  font-size: .89rem;
   line-height: 1.55;
-  min-height: calc(#{$linhas-descricao} * 1.55em);
   color: $tinta;
 }
 
 .posts-jornal .quarto-grid-item .listing-description::first-letter,
 .posts-jornal .quarto-grid-item .listing-description p::first-letter {
   float: left;
-  margin: 2px 6px 0 0;
-  font-size: 2.6rem;
-  line-height: .82;
+  margin: 3px 6px 0 0;
+  font-size: 2.15rem;
+  line-height: .86;
   font-weight: 700;
   color: $roxo;
 }
@@ -1327,26 +1437,22 @@ $linhas-autores:    3;
   color: $tinta;
 }
 
-/* Selo de link externo */
+/* Selo de link externo com contraste consistente nos dois temas */
 .pub-pasta .quarto-grid-item.card::after {
   content: "DOI ↗";
   position: absolute;
   top: -23px;
   right: 4px;
-  padding: 0 8px 1px;
-  background: $fundo;
-  border: 2px solid $areia-escura;
+  padding: 1px 8px;
+  background: $papel;
+  border: 2px solid $traco;
   border-radius: 3px;
   font-family: $fonte-texto;
-  font-size: .62rem;
-  letter-spacing: .12em;
-  color: $tinta-suave;
-  transition: color .12s, border-color .12s;
-}
-
-.pub-pasta .quarto-grid-link:hover .quarto-grid-item.card::after {
-  color: $roxo;
-  border-color: $roxo;
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: $tinta;
+  transition: color .13s cubic-bezier(.22, 1, .36, 1), border-color .13s cubic-bezier(.22, 1, .36, 1), background .13s cubic-bezier(.22, 1, .36, 1);
 }
 
 /* Miolo recuado, para a pasta aparecer em volta */
@@ -1370,7 +1476,7 @@ $linhas-autores:    3;
   aspect-ratio: 2 / 1;
   object-fit: cover;
   object-position: center top;
-  background: $papel;
+  background: $media-bg;
 }
 
 .pub-pasta .quarto-grid-item .card-body {
@@ -1400,13 +1506,14 @@ $linhas-autores:    3;
   font-size: .64rem;
 }
 
-/* Data como carimbo */
+/* Data como carimbo com contraste legível */
 .pub-pasta .quarto-grid-item .listing-date {
   padding: 1px 8px;
-  border: 2px solid $tinta-suave;
+  border: 2px solid $traco;
   border-radius: 3px;
+  background: $papel;
   font-size: .95rem;
-  color: $tinta-suave;
+  color: $tinta;
   rotate: -2deg;
 }
 
@@ -1432,43 +1539,109 @@ $linhas-autores:    3;
   color: $tinta-suave;
 }
 
-/* ── Painel lateral de categorias ───────────────────────────── */
-#quarto-margin-sidebar .quarto-listing-category-title,
-.quarto-listing-category-title {
-  font-family: $fonte-titulo;
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .5px;
+/* ── Painel lateral de categorias e TOC (mini-janelas retrô) ─── */
+#quarto-margin-sidebar .quarto-listing-category-title {
+  margin: 0;
+  padding: 6px 14px;
+  background: $areia;
+  border: $borda-fina solid $traco;
+  border-bottom: 0;
+  border-radius: $raio $raio 0 0;
+  box-shadow: $sombra-p;
+  font-family: $fonte-pixel;
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: .04em;
   color: $tinta;
-  text-transform: uppercase;
-  border-bottom: $borda-fina solid $traco;
-  padding-bottom: 4px;
-  margin-bottom: 8px;
+  text-transform: lowercase;
 }
 
-.quarto-listing-category a {
-  font-size: .8rem;
-  color: $tinta;
-  text-decoration: none !important;
-  display: flex;
-  justify-content: space-between;
-  padding: 3px 0;
-}
-
-.quarto-listing-category a:hover { color: $roxo; }
-
-.quarto-listing-category a.active {
+#quarto-margin-sidebar .quarto-listing-category-title::before {
+  content: "▸ ";
   color: $roxo;
+}
+
+#quarto-margin-sidebar .quarto-listing-category {
+  background: $papel;
+  border: $borda-fina solid $traco;
+  border-radius: 0 0 $raio $raio;
+  box-shadow: $sombra-p;
+  padding: 12px 14px;
+}
+
+#quarto-margin-sidebar #TOC {
+  background: $papel;
+  border: $borda-fina solid $traco;
+  border-radius: $raio;
+  box-shadow: $sombra-p;
+  padding: 0 14px 12px;
+  overflow: hidden;
+}
+
+#TOC #toc-title {
+  margin: 0 -14px 10px;
+  padding: 6px 14px;
+  background: $areia;
+  border-bottom: $borda-fina solid $traco;
+  font-family: $fonte-pixel;
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: $tinta;
+  text-transform: lowercase;
+}
+
+#TOC #toc-title::before {
+  content: "▸ ";
+  color: $roxo;
+}
+
+/* Quarto renderiza categorias como <div class="category">, não <a> */
+.quarto-listing-category .category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .78rem;
+  color: $tinta;
+  padding: 4px 6px;
+  margin-inline: -6px;
+  border-radius: $raio;
+  cursor: pointer;
+  transition: background .12s cubic-bezier(.22, 1, .36, 1), color .12s cubic-bezier(.22, 1, .36, 1);
+}
+
+.quarto-listing-category .category.active {
+  background: $inverso-bg;
+  color: $inverso-fg;
   font-weight: 600;
 }
 
-.quarto-listing-category a .quarto-category-count {
+.quarto-listing-category .category .quarto-category-count {
+  flex-shrink: 0;
   background: $areia;
   border: 1.5px solid $traco;
   border-radius: 999px;
-  font-size: .7rem;
-  padding: 0 6px;
+  font-size: .68rem;
+  line-height: 1.3;
+  padding: 0 7px;
+  color: $tinta;
+}
+
+.quarto-listing-category .category.active .quarto-category-count {
+  background: $papel;
+  color: $tinta;
+}
+
+#TOC nav[role="doc-toc"] ul li a {
+  font-size: .8rem;
   color: $tinta-suave;
+  transition: color .12s cubic-bezier(.22, 1, .36, 1);
+}
+
+#TOC nav[role="doc-toc"] ul li a.active {
+  color: $roxo;
+  font-weight: 600;
 }
 
 .quarto-listing-item .card-body a {
@@ -1654,9 +1827,79 @@ $linhas-autores:    3;
 
 @media (prefers-reduced-motion: reduce) {
   .cursor::after { animation: none; }
+  .start-menu { animation: none; }
   .retro-btn, .project-card, .file-arrow, .card { transition: none; }
   .quarto-grid-item.card,
   .pub-pasta .quarto-grid-item.card::after { transition: none; }
+}
+
+/* ── Hover guardado para ponteiros precisos (evita sticky hover no touch) */
+@media (hover: hover) and (pointer: fine) {
+  .navbar .nav-link:hover {
+    color: $tinta;
+    border-color: $traco;
+    background: $roxo-claro;
+  }
+
+  .navbar .quarto-navigation-tool:hover,
+  .navbar .aa-DetachedSearchButton:hover {
+    background: $roxo-claro;
+    color: $tinta;
+  }
+
+  .retro-btn:hover {
+    background: $roxo-claro;
+    color: $tinta;
+    text-decoration: none !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 $sombra-cor;
+  }
+
+  .retro-btn-primary:hover {
+    background: $acento-hover;
+    color: $acento-fg;
+  }
+
+  .taskbar-start:hover { background: $acento-hover; }
+
+  .start-menu-item:hover {
+    background: $roxo-claro;
+    border-color: $traco;
+    color: $tinta;
+  }
+
+  .file-link:hover { background: $roxo-claro; color: $tinta; }
+  .file-link:hover .file-arrow { transform: translateX(4px); color: $roxo; }
+
+  .project-card:hover {
+    color: $tinta;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 $sombra-cor;
+  }
+
+  .quarto-grid-link:hover .quarto-grid-item.card {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 $sombra-cor;
+  }
+
+  .posts-jornal .quarto-grid-link:hover .quarto-grid-item.card {
+    box-shadow: 8px 8px 0 $sombra-cor;
+  }
+
+  .pub-pasta .quarto-grid-link:hover .quarto-grid-item.card::after {
+    background: $acento-bg;
+    color: $acento-fg;
+    border-color: $traco;
+  }
+
+  .quarto-listing-category .category:not(.active):hover {
+    background: $roxo-claro;
+    color: $tinta;
+  }
+}
+
+@media (hover: none) {
+  .code-copy-button { opacity: 1; }
 }
 
 /* ── /projects/poemas-soltos — monitor CRT ─────────────────────

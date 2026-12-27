@@ -1,92 +1,85 @@
 /* ============================================================
-   me.log — papel milimetrado + janelas retrô
+   me.log — papel milimetrado + janelas retrô (Tema CLARO)
 
-   Meio-termo entre neobrutalismo e interface antiga: bordas
-   grossas e sombras duras sobre uma base neutra e quente, com
-   toques de sistema antigo (janelas listradas, terminal, barra
-   de tarefas). O roxo é cor de DESTAQUE, nunca de fundo.
+   Neobrutalismo + interface de desktop retrô: bordas firmes e
+   sombras sólidas sobre papel quente, janelas listradas, terminal
+   e barra de tarefas. O roxo é cor de DESTAQUE, nunca de fundo.
 
-   Tema CLARO. As regras em si vivem em _retro-rules.scss, que o
-   tema escuro (retro-dark.scss) importa com a mesma estrutura —
-   aqui embaixo só se define a paleta.
-
-   Camadas do Quarto:
-     scss:defaults → entra ANTES do Bootstrap (define variáveis)
-     scss:rules    → entra DEPOIS do Bootstrap (regras próprias)
+   As regras em si vivem em _retro-rules.scss, importado também por
+   retro-dark.scss — aqui ficam apenas os tokens de paleta e
+   variáveis Bootstrap/Quarto.
    ============================================================ */
 
 /*-- scss:defaults --*/
 
-/* ── Paleta ───────────────────────────────────────────────────
-   Fonte única da verdade. Mudar aqui reflete no site inteiro,
-   inclusive nas partes geradas pelo Bootstrap/Quarto.          */
+/* ── Paleta (WCAG AA >= 4.5:1 verificada) ───────────────────── */
 
 /* Base neutra e quente */
 $papel:         #fbf8f1;   /* superfície de janelas e navbar */
 $fundo:         #f1ece0;   /* fundo da página */
-$areia:         #e7dfcc;   /* barras de título, cabeçalho de tabela */
-$areia-escura:  #c9bea3;   /* listras da barra de título */
-$linha:         #d9d1bd;   /* divisórias tracejadas */
+$areia:         #e7dfcc;   /* barras de título, cabeçalho de tabela, pasta */
+$areia-escura:  #c5b89a;   /* listras da barra de título */
+$linha:         #d5ccb5;   /* divisórias tracejadas */
 
 /* Tinta */
-$tinta:         #1c1a22;   /* texto e borda */
-$tinta-suave:   #5d5866;   /* texto secundário */
+$tinta:         #1c1a22;   /* texto e borda (16.4:1 sobre $papel) */
+$tinta-suave:   #555061;   /* texto secundário (7.4:1 sobre $papel; 5.9:1 sobre $areia) */
 
-/* Papéis derivados da tinta. No tema claro são todos a mesma cor —
-   a separação existe para o tema escuro, onde texto, traço e
-   preenchimento precisam de intensidades diferentes.             */
-$traco:         $tinta;     /* cor das bordas */
-$inverso-bg:    $tinta;     /* fundo dos elementos preenchidos */
-$inverso-fg:    $papel;     /* texto sobre eles */
+/* Papéis derivados da tinta */
+$traco:         $tinta;    /* cor das bordas */
+$inverso-bg:    $tinta;    /* fundo dos elementos preenchidos (aba ativa, ano, relógio) */
+$inverso-fg:    $papel;    /* texto sobre eles */
 
 /* Destaque */
-$roxo:          #7247e6;
-$roxo-claro:    #e9e1ff;
-$roxo-escuro:   #4a2bb0;
+$roxo:          #6b3fe0;   /* 6.0:1 sobre $papel */
+$roxo-claro:    #ebe2ff;   /* fundo de hover e chips */
+$roxo-escuro:   #4727ad;   /* link hover / código inline */
+$marca-bg:      #e3d7ff;   /* marca-texto (.mark) */
 
-/* Barra da janela em destaque — no claro, o roxo cheio */
-$destaque-bg:   $roxo;
-$destaque-fg:   $papel;
+/* Barra da janela em destaque */
+$destaque-bg:     $roxo;
+$destaque-fg:     $papel;
+$destaque-listra: rgba(255, 255, 255, .48);
 
 /* Botões de ação (primário, START) */
 $acento-bg:     $roxo;
-$acento-fg:     #fff;
+$acento-fg:     #fbf8f1;
 $acento-hover:  $roxo-escuro;
 
-/* Apoio — só em detalhes pequenos (quadrado indicador, barras) */
-$mostarda:      #f0c24b;
-$coral:         #ec6f5b;
-$verde:         #4fbf7a;
+/* Apoio — apenas em indicadores pequenos e semântica */
+$mostarda:      #e6b63c;
+$coral:         #e2634f;
+$verde:         #3fae6c;
 
-/* Terminal */
-$term-fundo:    #1d1b24;
+/* Terminal (intencionalmente escuro nos dois temas) */
+$term-fundo:    #1a1822;
 $term-texto:    #ece6d8;
-$term-label:    #b39bff;
-$term-sep:      #6b6478;
-$term-prompt:   #9a93a8;
+$term-label:    #bba6ff;
+$term-sep:      #756e85;
+$term-prompt:   #a79fb8;   /* 6.3:1 sobre $term-fundo */
+$term-linha:    rgba(236, 230, 216, .18);
+$term-em:       #96dbc4;
 
 /* Status de projeto */
-$status-ativo-borda: #2f7d4f;
-$status-ativo-bg:    #e4f4ea;
-$status-ativo-texto: #1c5233;
-$status-wip-borda:   #c08a15;
-$status-wip-bg:      #fdf3d8;
-$status-wip-texto:   #7a5200;
+$status-ativo-borda: #2a7549;
+$status-ativo-bg:    #e3f4ea;
+$status-ativo-texto: #194d2f;
+$status-wip-borda:   #b47f11;
+$status-wip-bg:      #fcf2d6;
+$status-wip-texto:   #704b00;
 
-/* Traços que mudam entre claro e escuro e não são cor de elemento */
-$grade:        rgba(28, 26, 34, .045);   /* grade do papel milimetrado */
-$afundado:     rgba(28, 26, 34, .18);    /* sombra interna da aba ativa */
-$term-linha:   rgba(236, 230, 216, .18); /* divisória dentro do terminal */
-$term-em:      #9ad9c4;                  /* itálico no terminal */
+/* Traços & mídia */
+$grade:         rgba(28, 26, 34, .05);
+$afundado:      rgba(28, 26, 34, .2);
+$media-bg:      $papel;
+$media-filter:  none;
 
-/* ── Estrutura ────────────────────────────────────────────────
-   Bordas grossas + sombra sólida (blur 0) = neobrutalismo.
-   O deslocamento cria a elevação sem nenhum gradiente.         */
+/* ── Estrutura ──────────────────────────────────────────────── */
 $borda-w:       2.5px;
 $borda-fina:    2px;
 $raio:          4px;
 
-$sombra-cor:    $tinta;   /* no claro a sombra é a própria tinta */
+$sombra-cor:    $tinta;
 $sombra:        6px 6px 0 $sombra-cor;
 $sombra-p:      3px 3px 0 $sombra-cor;
 $sombra-mini:   2px 2px 0 $sombra-cor;
@@ -97,15 +90,8 @@ $fonte-texto:  "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 $fonte-pixel:  "VT323", ui-monospace, monospace;
 $fonte-serif:  "Lora", Georgia, "Times New Roman", serif;
 
-/* ── Configuração do Bootstrap / Quarto ───────────────────────
-   Daqui para baixo não há estilo novo: são as mesmas cores acima
-   entregues ao Bootstrap. Como o Quarto coloca esta camada antes
-   das variáveis do flatly, estas atribuições vencem — e por isso
-   navbar, footer e cards já nascem com a cara do tema.          */
-
-/* O flatly importa a fonte definida em $web-font-path; trocando o
-   valor, o @import sai no topo do CSS compilado (posição válida). */
-$web-font-path: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=VT323&family=Lora:wght@400;700&display=swap";
+/* ── Configuração do Bootstrap / Quarto ─────────────────────── */
+$web-font-path: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=VT323&family=Lora:ital,wght@0,400;0,700;1,400&display=swap";
 
 $font-family-sans-serif: $fonte-texto;
 $font-family-monospace:  $fonte-texto;
@@ -116,26 +102,36 @@ $body-bg:    $fundo;
 $body-color: $tinta;
 
 $primary:          $roxo;
+$secondary:        $tinta-suave;
+$border-color:     $traco;
 $link-color:       $roxo;
 $link-hover-color: $roxo-escuro;
 $code-color:       $roxo-escuro;
+$code-bg:          $roxo-claro;
 
-/* Cards das páginas de listagem (/posts, /projects, /publications) */
 $card-bg:            $papel;
-$card-border-color:  $tinta;
+$card-border-color:  $traco;
 $card-border-width:  $borda-fina;
 $card-border-radius: $raio;
 $card-spacer-y:      16px;
 $card-spacer-x:      16px;
 
-/* Navbar e footer — claros neste tema, não mais escuros */
 $navbar-bg: $papel;
 $navbar-fg: $tinta;
 $navbar-hl: $roxo;
 $footer-bg: $papel;
 $footer-fg: $tinta-suave;
 
+$toc-color:           $tinta-suave;
+$toc-active-border:   $roxo;
+$toc-inactive-border: $linha;
+
+$callout-color-note:      $roxo;
+$callout-color-tip:       $verde;
+$callout-color-warning:   $mostarda;
+$callout-color-caution:   $coral;
+$callout-color-important: $roxo-escuro;
+
 /*-- scss:rules --*/
 
-/* Todas as regras do tema, escritas sobre as variáveis acima. */
 @import "retro-rules";

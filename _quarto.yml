@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "*"
+    - "!DESIGN.md"
 
 website:
   title: "me.log"
