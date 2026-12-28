@@ -41,7 +41,6 @@
 
   --fonte-titulo:  #{$fonte-titulo};
   --fonte-texto:   #{$fonte-texto};
-  --fonte-prosa:   #{$fonte-prosa};
   --fonte-pixel:   #{$fonte-pixel};
 }
 
@@ -295,27 +294,9 @@ body:not(.retro-desktop-body):not(.poemas-crt) #quarto-content main::before {
   pointer-events: none;
 }
 
-/* Prosa longa em artigos e projetos: IBM Plex Sans para conforto
-   sem alterar UI, metadados, terminal, código ou cards de listagem */
-body:not(.retro-desktop-body):not(.poemas-crt):not(.posts-jornal):not(.pub-pasta) main.content > p,
-body:not(.retro-desktop-body):not(.poemas-crt):not(.posts-jornal):not(.pub-pasta) main.content section > p,
-body:not(.retro-desktop-body):not(.poemas-crt):not(.posts-jornal):not(.pub-pasta) main.content section > ul li,
-body:not(.retro-desktop-body):not(.poemas-crt):not(.posts-jornal):not(.pub-pasta) main.content section > ol li,
-body:not(.retro-desktop-body):not(.poemas-crt) main.content blockquote p,
-body:not(.retro-desktop-body):not(.poemas-crt) main.content .abstract p {
-  font-family: $fonte-prosa;
-  font-size: 1.02rem;
-  line-height: 1.72;
-  max-width: 68ch;
-  text-wrap: pretty;
-}
-
+/* Ritmo de leitura mantendo IBM Plex Mono em todo o site */
 body:not(.retro-desktop-body):not(.poemas-crt) main.content .quarto-title-block .description p {
-  font-family: $fonte-prosa;
-  font-size: 1.05rem;
-  line-height: 1.55;
   color: $tinta-suave;
-  max-width: 66ch;
 }
 
 body:not(.retro-desktop-body):not(.poemas-crt) main.content section h2 {
@@ -1883,9 +1864,8 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
 
 .about-item p {
   margin: 0 !important;
-  font-family: $fonte-prosa !important;
-  font-size: .92rem !important;
-  line-height: 1.58 !important;
+  font-size: .86rem;
+  line-height: 1.6;
   color: $tinta-suave;
 }
 
@@ -1927,9 +1907,8 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
 
 .about-step p:last-child {
   margin: 0 !important;
-  font-family: $fonte-prosa !important;
-  font-size: .93rem !important;
-  line-height: 1.6 !important;
+  font-size: .86rem;
+  line-height: 1.6;
 }
 
 /* ── Página 404 retrô ───────────────────────────────────────── */
