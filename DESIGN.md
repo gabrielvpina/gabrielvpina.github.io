@@ -28,6 +28,7 @@
   - UI, Code, Metadata & Body: `IBM Plex Mono`
   - Retro Titles, Dates & Badges: `VT323`
   - Editorial Bulletin (`/posts`): `Lora`
+- **Icons**: Selected 32×32 pixel-art icons in `assets/icons/` adapted from the open-source [SE98 Icon Theme](https://github.com/nestoris/Win98SE) (GPLv2), rendered with `image-rendering: pixelated`.
 
 ## 4. Semantic Color Contract (WCAG AA >= 4.5:1 Verified)
 

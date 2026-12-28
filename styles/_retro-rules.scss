@@ -604,7 +604,7 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   user-select: none;
 }
 
-/* Quadradinho colorido: é aqui que a cor de cada janela aparece */
+/* Quadradinho colorido (fallback caso a janela não use .win-icon) */
 .window-titlebar::before {
   content: "";
   order: 0;
@@ -613,6 +613,20 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   height: 12px;
   border: 2px solid $traco;
   background: var(--cor, #{$roxo});
+}
+
+.window-titlebar:has(.win-icon)::before {
+  display: none;
+}
+
+.win-icon {
+  order: 0;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  border-radius: 0 !important;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .22)) !important;
 }
 
 /* Listras retrô — a única decoração da barra */
@@ -1117,16 +1131,14 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   line-height: 1.3;
 }
 
-/* Pastinha antes do nome do projeto */
-.project-card-name::before {
-  content: "";
+/* Pastinha pixel-art Win98SE antes do nome do projeto */
+.project-folder-icon {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
-  width: 14px;
-  height: 11px;
-  margin-top: 3px;
-  background: var(--cor-projeto, #{$mostarda});
-  border: 2px solid $traco;
-  border-top-width: 4px;
+  margin-top: 1px;
+  image-rendering: pixelated;
+  border-radius: 0 !important;
 }
 
 .project-card-meta {
@@ -1236,6 +1248,19 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   text-decoration: none !important;
   cursor: pointer;
   transition: background .12s cubic-bezier(.22, 1, .36, 1), border-color .12s cubic-bezier(.22, 1, .36, 1);
+}
+
+.start-menu-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
 }
 
 .start-menu-sep {
@@ -1946,12 +1971,26 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
   margin: 24px auto;
 }
 
+.notfound-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 10px;
+}
+
+.notfound-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
 .notfound-code {
   font-family: $fonte-pixel;
   font-size: clamp(3.2rem, 8vw, 5rem);
   line-height: 1;
   color: $coral;
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 /* ── Currículo em forma de terminal ─────────────────────────── */

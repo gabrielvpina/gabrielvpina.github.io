@@ -10,6 +10,7 @@ body-classes: retro-desktop-body
   <div class="notfound-wrap">
     <section class="retro-window sysinfo-window" aria-label="Página não encontrada">
       <div class="window-titlebar">
+        <img class="win-icon" src="/assets/icons/error.png" alt="" aria-hidden="true" />
         <span class="window-title">kernel.panic :: 404</span>
         <div class="window-controls">
           <span aria-hidden="true"></span>
@@ -20,7 +21,10 @@ body-classes: retro-desktop-body
       <div class="window-body">
         <div class="terminal">
           <p class="terminal-prompt"><b>gabrielvpina@me.log</b>:~$ ls -la requested_page</p>
-          <p class="notfound-code">404 :: ENOENT</p>
+          <div class="notfound-head">
+            <img class="notfound-icon" src="/assets/icons/error.png" alt="" aria-hidden="true" />
+            <p class="notfound-code">404 :: ENOENT</p>
+          </div>
           <p>ls: cannot access requested_page: No such file or directory.</p>
           <p>The file may have been moved, renamed, or never existed on this filesystem.</p>
           <p class="terminal-prompt cursor"><b>gabrielvpina@me.log</b>:~$ cd ~ </p>

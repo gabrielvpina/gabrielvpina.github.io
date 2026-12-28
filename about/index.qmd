@@ -10,6 +10,7 @@ page-layout: full
   <!-- ── whoami.sh (terminal compacto) ──────────────────── -->
   <section class="retro-window curriculum-window about-span-full" aria-label="Bio summary">
     <div class="window-titlebar">
+      <img class="win-icon" src="../assets/icons/terminal.png" alt="" aria-hidden="true" />
       <span class="window-title">whoami.sh</span>
       <div class="window-controls">
         <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
@@ -30,6 +31,7 @@ page-layout: full
   <!-- ── research.log ───────────────────────────────────── -->
   <section class="retro-window research-window about-span-full" aria-label="Research interests">
     <div class="window-titlebar">
+      <img class="win-icon" src="../assets/icons/search.png" alt="" aria-hidden="true" />
       <span class="window-title">research.log</span>
       <div class="window-controls">
         <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
@@ -62,6 +64,7 @@ page-layout: full
   <!-- ── education.md ───────────────────────────────────── -->
   <section class="retro-window education-window" aria-label="Education">
     <div class="window-titlebar">
+      <img class="win-icon" src="../assets/icons/markdown.png" alt="" aria-hidden="true" />
       <span class="window-title">education.md</span>
       <div class="window-controls">
         <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
@@ -92,6 +95,7 @@ page-layout: full
   <!-- ── skills.conf ────────────────────────────────────── -->
   <section class="retro-window skills-window" aria-label="Skills">
     <div class="window-titlebar">
+      <img class="win-icon" src="../assets/icons/script.png" alt="" aria-hidden="true" />
       <span class="window-title">skills.conf</span>
       <div class="window-controls">
         <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
@@ -120,6 +124,7 @@ page-layout: full
   <!-- ── software.sh ────────────────────────────────────── -->
   <section class="retro-window software-window about-span-full" aria-label="Software">
     <div class="window-titlebar">
+      <img class="win-icon" src="../assets/icons/dev.png" alt="" aria-hidden="true" />
       <span class="window-title">software.sh</span>
       <div class="window-controls">
         <button class="win-shade" type="button" aria-label="Recolher ou expandir janela" aria-pressed="false"></button>
