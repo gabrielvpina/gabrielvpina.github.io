@@ -910,17 +910,16 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   line-height: 1.75;
 }
 
-/* Terminal CRT na home (system.log): fonte pixel VT323 + fósforo +
-   distribuição vertical aproveitando o espaço do painel            */
+/* Terminal CRT na home (system.log): fonte pixel VT323 compacta */
 .sysinfo-window .terminal {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 24px 26px;
+  padding: 16px 22px;
   font-family: $fonte-pixel;
-  font-size: 1.48rem;
+  font-size: 1.32rem;
   font-variant-ligatures: none;
-  line-height: 1.36;
+  line-height: 1.18;
   letter-spacing: .02em;
   text-shadow: 0 0 4px rgba(191, 174, 249, .24);
 }
@@ -954,22 +953,25 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 }
 
 .terminal-prompt {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   color: $term-prompt;
+}
+
+.sysinfo-window .terminal-prompt {
+  margin: 0 0 8px;
 }
 
 .terminal-prompt b { color: $verde; font-weight: 500; }
 .sysinfo-window .terminal-prompt b { font-weight: 400; }
 
 /* Ficha estilo neofetch: rótulo à esquerda, "::" alinhado em coluna
-   reta à direita da 1ª coluna e valores todos na mesma distância    */
+   reta à direita da 1ª coluna e linhas compactas                    */
 .ficha {
   display: grid;
   grid-template-columns: minmax(11ch, max-content) minmax(0, 1fr);
-  gap: 4px 16px;
+  gap: 1px 14px;
   margin: 0;
-  flex: 1;
-  align-content: space-between;
+  align-content: start;
 }
 
 .ficha dt {
@@ -1001,13 +1003,14 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 .palette {
   display: flex;
   gap: 0;
-  margin-top: 18px;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .palette span {
   flex: 1;
-  max-width: 34px;
-  height: 14px;
+  max-width: 30px;
+  height: 12px;
 }
 
 .palette .sw-1 { background: $fundo; border: 1px solid $term-linha; }
@@ -1020,7 +1023,7 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 .palette .sw-8 { background: $papel; border: 1px solid $term-linha; }
 
 .terminal-prompt.cursor {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
 }
 
 .cursor::after {
@@ -1054,9 +1057,9 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 .file-link {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 4px 14px;
+  gap: 3px 14px;
   align-items: baseline;
-  padding: 16px 22px;
+  padding: 11px 20px;
   text-decoration: none !important;
   color: $tinta;
   transition: background .13s cubic-bezier(.22, 1, .36, 1);
