@@ -893,7 +893,11 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 
 /* ── system.log (terminal) ──────────────────────────────────── */
 /* O corpo desta janela não tem padding: o terminal preenche tudo */
-.sysinfo-window .window-body { padding: 0; }
+.sysinfo-window .window-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
 
 .terminal {
   position: relative;
@@ -904,6 +908,21 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   color: $term-texto;
   font-size: .92rem;
   line-height: 1.75;
+}
+
+/* Terminal CRT na home (system.log): fonte pixel VT323 + fósforo +
+   distribuição vertical aproveitando o espaço do painel            */
+.sysinfo-window .terminal {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px 26px;
+  font-family: $fonte-pixel;
+  font-size: 1.48rem;
+  font-variant-ligatures: none;
+  line-height: 1.36;
+  letter-spacing: .02em;
+  text-shadow: 0 0 4px rgba(191, 174, 249, .24);
 }
 
 /* Linhas de varredura bem sutis */
@@ -919,31 +938,55 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
   );
 }
 
+.sysinfo-window .terminal::after {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, .14) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(
+      ellipse at center,
+      rgba(167, 139, 250, .07) 0%,
+      transparent 60%,
+      rgba(0, 0, 0, .35) 100%
+    );
+}
+
 .terminal-prompt {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: $term-prompt;
 }
 
 .terminal-prompt b { color: $verde; font-weight: 500; }
+.sysinfo-window .terminal-prompt b { font-weight: 400; }
 
-/* Ficha estilo neofetch: rótulo · separador · valor */
+/* Ficha estilo neofetch: rótulo à esquerda, "::" alinhado em coluna
+   reta à direita da 1ª coluna e valores todos na mesma distância    */
 .ficha {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0 12px;
+  grid-template-columns: minmax(11ch, max-content) minmax(0, 1fr);
+  gap: 4px 16px;
   margin: 0;
+  flex: 1;
+  align-content: space-between;
 }
 
 .ficha dt {
   grid-column: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
   color: $term-label;
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: .04em;
   text-transform: uppercase;
 }
 
 .ficha dt::after {
   content: "::";
-  margin-left: 12px;
+  margin-left: 0;
   color: $term-sep;
   font-weight: 400;
 }
@@ -951,18 +994,20 @@ body.retro-desktop-body #quarto-sidebar { display: none !important; }
 .ficha dd {
   grid-column: 2;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Faixa de cores dinâmica (acompanha os tokens do tema ativo) */
 .palette {
   display: flex;
   gap: 0;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .palette span {
-  width: 22px;
-  height: 12px;
+  flex: 1;
+  max-width: 34px;
+  height: 14px;
 }
 
 .palette .sw-1 { background: $fundo; border: 1px solid $term-linha; }
@@ -2221,6 +2266,8 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
   .file-tags { grid-column: 1 / -1; }
   .pub { grid-template-columns: 48px 1fr; padding: 14px 16px; }
   .terminal-prose { padding: 18px 16px 22px; font-size: .85rem; }
+  .sysinfo-window .terminal { padding: 18px 18px; font-size: 1.24rem; }
+  .ficha { grid-template-columns: minmax(10ch, max-content) minmax(0, 1fr); gap: 3px 12px; }
   body:not(.retro-desktop-body):not(.poemas-crt) #quarto-content main {
     padding: 50px 16px 22px !important;
   }
