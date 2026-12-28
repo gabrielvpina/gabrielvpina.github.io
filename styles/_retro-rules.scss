@@ -427,23 +427,49 @@ div.sourceCode pre {
 }
 
 .code-copy-button {
+  position: absolute;
   top: 8px !important;
   right: 8px !important;
-  width: 28px;
-  height: 28px;
-  display: inline-flex;
+  margin: 0 !important;
+  width: 30px;
+  height: 30px;
+  padding: 0 !important;
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
+  opacity: 1 !important;
   background: $papel !important;
   color: $tinta !important;
-  border: 1.5px solid $traco !important;
+  border: 2px solid $traco !important;
   border-radius: $raio;
   box-shadow: $sombra-mini;
-  transition: background .12s cubic-bezier(.22, 1, .36, 1), transform .12s cubic-bezier(.22, 1, .36, 1);
+  transition: background .12s cubic-bezier(.22, 1, .36, 1), color .12s cubic-bezier(.22, 1, .36, 1), box-shadow .12s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Quarto 1.9 só desenha o SVG no :hover do bloco; usar a fonte
+   bootstrap-icons garante o ícone sempre visível em claro e escuro. */
+.code-copy-button > .bi::before,
+.code-copy-outer-scaffold:hover > .code-copy-button > .bi::before,
+.code-copy-outer-scaffold:hover > .code-copy-button:hover > .bi::before {
+  background-image: none !important;
+  content: "\f290"; /* bi-clipboard */
+  display: inline-block;
+  width: auto;
+  height: auto;
+  font-size: .88rem;
+  line-height: 1;
+  color: inherit;
+}
+
+.code-copy-button-checked > .bi::before,
+.code-copy-outer-scaffold:hover > .code-copy-button-checked > .bi::before,
+.code-copy-outer-scaffold:hover > .code-copy-button-checked:hover > .bi::before {
+  background-image: none !important;
+  content: "\f26e"; /* bi-check2 */
+  color: $verde;
 }
 
 .code-copy-button:active {
-  transform: translate(2px, 2px);
   box-shadow: none;
 }
 
@@ -1663,12 +1689,14 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
   font-size: .78rem !important;
   font-weight: 600;
   padding: 6px 12px !important;
-  transition: background .13s cubic-bezier(.22, 1, .36, 1), transform .13s cubic-bezier(.22, 1, .36, 1), box-shadow .13s cubic-bezier(.22, 1, .36, 1);
+  /* Não usar transform aqui: o Quarto centraliza este botão via transform */
+  transition: background .13s cubic-bezier(.22, 1, .36, 1), color .13s cubic-bezier(.22, 1, .36, 1), box-shadow .13s cubic-bezier(.22, 1, .36, 1);
 }
 
 #quarto-back-to-top:active {
-  transform: translate(3px, 3px);
-  box-shadow: none !important;
+  background: $inverso-bg !important;
+  color: $inverso-fg !important;
+  box-shadow: $sombra-mini !important;
 }
 
 /* ── /publications — pasta com aba ─────────────────────────────
@@ -2278,8 +2306,7 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
   #quarto-back-to-top:hover {
     background: $roxo-claro !important;
     color: $tinta !important;
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 $sombra-cor !important;
+    box-shadow: $sombra-p !important;
   }
 
   .about-item h3 a:hover {
