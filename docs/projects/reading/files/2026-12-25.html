@@ -8,8 +8,9 @@
 
 <meta name="author" content="Gabriel Pina">
 <meta name="dcterms.date" content="2026-12-25">
+<meta name="description" content="Reading notes on experimental design, metadata curation, and confounding factors in microbiome studies.">
 
-<title>Best pratices for analysing microbiomes – me.log</title>
+<title>Best practices for analysing microbiomes – me.log</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -47,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7ebcd8d6d84910df5062aada6d3c69fc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-15cb2c0d8147162b38e3e379691aca70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-6d4709cc14da2bf62212812024d9f18b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-15cb2c0d8147162b38e3e379691aca70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-7a8c2d7c23e3fc65cffeab4672a18f42.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-fdf6b4535d71d7066857452b8898ac75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-7a8c2d7c23e3fc65cffeab4672a18f42.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,13 +80,15 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Best pratices for analysing microbiomes – me.log">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://gabrielvpina.github.io/projects/reading/thumbs/2026-12-25.jpeg">
+<meta property="og:title" content="Best practices for analysing microbiomes – me.log">
+<meta property="og:description" content="Reading notes on experimental design, metadata curation, and confounding factors in microbiome studies.">
+<meta property="og:image" content="https://gabrielvpina.github.io/projects/reading/thumbs/2026-12-25.webp">
 <meta property="og:site_name" content="me.log">
-<meta name="twitter:title" content="Best pratices for analysing microbiomes – me.log">
-<meta name="twitter:description" content="">
-<meta name="twitter:image" content="https://gabrielvpina.github.io/projects/reading/thumbs/2026-12-25.jpeg">
+<meta property="og:image:alt" content="Capa das notas de leitura sobre boas práticas em análise de microbiomas">
+<meta name="twitter:title" content="Best practices for analysing microbiomes – me.log">
+<meta name="twitter:description" content="Reading notes on experimental design, metadata curation, and confounding factors in microbiome studies.">
+<meta name="twitter:image" content="https://gabrielvpina.github.io/projects/reading/thumbs/2026-12-25.webp">
+<meta name="twitter:image:alt" content="Capa das notas de leitura sobre boas práticas em análise de microbiomas">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -321,7 +324,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Best pratices for analysing microbiomes</h1>
+<h1 class="title">Best practices for analysing microbiomes</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Metagenomics</div>
     <div class="quarto-category">Bioinformatics</div>
@@ -329,6 +332,11 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
+<div>
+  <div class="description">
+    Reading notes on experimental design, metadata curation, and confounding factors in microbiome studies.
+  </div>
+</div>
 
 <div class="quarto-title-meta-author">
   <div class="quarto-title-meta-heading">Author</div>
@@ -339,7 +347,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
   <div class="quarto-title-meta-contents">
         <p class="affiliation">
-            <a href="www.uesc.br">
+            <a href="https://www.uesc.br">
             Universidade Estadual de Santa Cruz
             </a>
           </p>
@@ -413,7 +421,7 @@ ul.task-list li input[type="checkbox"] {
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

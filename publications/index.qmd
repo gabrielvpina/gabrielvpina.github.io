@@ -5,6 +5,7 @@ body-classes: pub-pasta
 listing:
   id: papers-listing
   categories: true
+  filter-ui: true
   contents: papers.yml
   type: grid
   sort: "date desc"

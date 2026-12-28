@@ -1604,13 +1604,71 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
   margin-bottom: -14px;
   background: transparent;
   border-top: 3px double $traco;
+  justify-content: space-between;
 }
 
-.posts-jornal .quarto-grid-item .listing-date {
+.posts-jornal .quarto-grid-item .listing-date,
+.posts-jornal .quarto-grid-item .listing-reading-time {
   font-family: $fonte-texto;
   font-size: .66rem;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
   text-transform: uppercase;
+  color: $tinta-suave;
+  white-space: nowrap;
+}
+
+/* ── Filtro de listagem (/publications) e botão voltar ao topo ─ */
+.listing-actions-group {
+  margin-bottom: 18px;
+}
+
+.input-group.quarto-listing-filter {
+  border: $borda-fina solid $traco;
+  border-radius: $raio;
+  box-shadow: $sombra-mini;
+  overflow: hidden;
+  background: $papel;
+  max-width: 320px;
+}
+
+.input-group.quarto-listing-filter .input-group-text {
+  background: $areia;
+  color: $tinta;
+  border: 0;
+  border-right: $borda-fina solid $traco;
+  border-radius: 0;
+}
+
+.input-group.quarto-listing-filter input.search {
+  background: $papel;
+  color: $tinta;
+  border: 0;
+  border-radius: 0;
+  font-family: $fonte-texto;
+  font-size: .85rem;
+  box-shadow: none !important;
+}
+
+.input-group.quarto-listing-filter input.search::placeholder {
+  color: $tinta-suave;
+}
+
+#quarto-back-to-top {
+  background: $papel !important;
+  color: $tinta !important;
+  border: 2px solid $traco !important;
+  border-radius: $raio !important;
+  box-shadow: $sombra-p !important;
+  font-family: $fonte-texto !important;
+  font-size: .78rem !important;
+  font-weight: 600;
+  padding: 6px 12px !important;
+  transition: background .13s cubic-bezier(.22, 1, .36, 1), transform .13s cubic-bezier(.22, 1, .36, 1), box-shadow .13s cubic-bezier(.22, 1, .36, 1);
+}
+
+#quarto-back-to-top:active {
+  transform: translate(3px, 3px);
+  box-shadow: none !important;
 }
 
 /* ── /publications — pasta com aba ─────────────────────────────
@@ -2215,6 +2273,13 @@ body:not(.posts-jornal):not(.pub-pasta) .quarto-grid-item img.thumbnail-image {
 
   .code-copy-button:hover {
     background: $roxo-claro !important;
+  }
+
+  #quarto-back-to-top:hover {
+    background: $roxo-claro !important;
+    color: $tinta !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 $sombra-cor !important;
   }
 
   .about-item h3 a:hover {

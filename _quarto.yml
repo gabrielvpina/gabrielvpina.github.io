@@ -7,10 +7,13 @@ project:
 
 website:
   title: "me.log"
+  description: "RNA, code, and notes to my future self — Gabriel Pina's bioinformatics blog, publications, and projects."
   site-url: https://gabrielvpina.github.io
+  image: assets/profile-pixel.webp
   favicon: assets/favicon.png
   open-graph: true
   twitter-card: true
+  back-to-top-navigation: true
   navbar:
     # Cores da navbar vivem em styles/retro.scss ($navbar-bg/$navbar-fg/$navbar-hl)
     left:

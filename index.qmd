@@ -175,6 +175,7 @@ listing:
           <li><a class="start-menu-item" role="menuitem" href="projects/poemas-soltos/"><span class="start-menu-label"><img class="menu-icon" src="assets/icons/terminal.png" alt="" aria-hidden="true" />poemas.crt</span><span>→</span></a></li>
           <li class="start-menu-sep" role="separator"></li>
           <li><button class="start-menu-item" id="start-theme-toggle" role="menuitem" type="button"><span>toggle theme</span><span>☀/☾</span></button></li>
+          <li><a class="start-menu-item" role="menuitem" href="posts/index.xml"><span>rss feed</span><span>↗</span></a></li>
           <li><a class="start-menu-item" role="menuitem" href="https://github.com/gabrielvpina" target="_blank" rel="noopener"><span>github</span><span>↗</span></a></li>
         </ul>
       </div>

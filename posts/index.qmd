@@ -9,7 +9,8 @@ listing:
   contents: "*/*.qmd"
   sort: "date desc"
   categories: true
-  fields: [image, date, title, categories, description]
+  feed: true
+  fields: [image, date, reading-time, title, categories, description]
   page-size: 20
 ---
 

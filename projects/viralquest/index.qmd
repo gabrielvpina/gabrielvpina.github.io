@@ -42,6 +42,6 @@ The ViralQuest Pipeline already exists and current is in the 2.6.22 version. Thi
 
 ## Results
 
-The ongoing project it is in the "total-refactor" branch in the github repo. The idea is to trasnfer the current version to a legacy branch and the refactor one to the main.
+The ongoing project is in the "total-refactor" branch in the GitHub repo. The idea is to transfer the current version to a legacy branch and merge the refactor into main.
 
 I will write here later all the aspects of the refactor.

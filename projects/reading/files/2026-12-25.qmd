@@ -1,8 +1,9 @@
 ---
-title: Best pratices for analysing microbiomes
-description: ""
+title: Best practices for analysing microbiomes
+description: "Reading notes on experimental design, metadata curation, and confounding factors in microbiome studies."
 
-image: "../thumbs/2026-12-25.jpeg"
+image: "../thumbs/2026-12-25.webp"
+image-alt: "Capa das notas de leitura sobre boas práticas em análise de microbiomas"
 categories: [Metagenomics, Bioinformatics, Review]
 
 date: 2026-12-25
@@ -19,7 +20,7 @@ author:
       - name: Universidade Estadual de Santa Cruz
         city: Ilhéus
         state: Bahia
-        url: www.uesc.br
+        url: https://www.uesc.br
 
 
 lightbox: true

@@ -2,7 +2,7 @@
 title: "Readings"
 description: "Vault with some of my readings."
 categories: [Papers, Books, Anything]
-image: "thumb.jpg"
+image: "thumb.webp"
 image-alt: "Mãos segurando um livro aberto sob luz natural, capa do acervo de leituras"
 date: "2026-12-01"
 toc: false

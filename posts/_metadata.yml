@@ -1,0 +1,7 @@
+# Shared defaults for all posts under posts/<slug>/
+execute:
+  freeze: true
+
+toc: true
+lightbox: true
+date-format: "long"
